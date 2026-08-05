@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Manage Papers — Conference Management System"
+    />
+    <title>Manage Papers | ConferenceAdmin</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="assets/css/base/variables.css" />
+    <link rel="stylesheet" href="assets/css/base/typography.css" />
+    <link rel="stylesheet" href="assets/css/base/main.css" />
+    <link rel="stylesheet" href="assets/css/components/sidebar.css" />
+    <link rel="stylesheet" href="assets/css/components/header.css" />
+    <link rel="stylesheet" href="assets/css/components/footer.css" />
+    <link rel="stylesheet" href="assets/css/components/tables.css" />
+    <link rel="stylesheet" href="assets/css/forms.css" />
+    <link rel="stylesheet" href="assets/css/responsive.css" />
+    <link rel="stylesheet" href="assets/css/pages/papers.css" />
+  </head>
+  <body>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <div class="admin-wrapper">
+      <aside class="sidebar" id="sidebar">
+        <a href="dashboard.html" class="sidebar-brand">
+          <div class="sidebar-brand-icon">
+            <i class="fa-solid fa-layer-group"></i>
+          </div>
+          <div class="sidebar-brand-text">
+            <span class="sidebar-brand-name">AdminPanel</span
+            ><span class="sidebar-brand-sub">Conference System</span>
+          </div>
+        </a>
+        <nav class="sidebar-nav">
+          <span class="sidebar-label">Main Menu</span>
+          <a href="dashboard.html" class="sidebar-item"
+            ><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a
+          >
+          <a href="users.html" class="sidebar-item"
+            ><i class="fa-solid fa-users"></i><span>Manage Users</span></a
+          >
+          <a href="papers.html" class="sidebar-item active"
+            ><i class="fa-solid fa-file-lines"></i><span>Manage Papers</span
+            ><span class="sidebar-item-badge">3</span></a
+          >
+          <span class="sidebar-label">Content</span>
+          <a href="speakers.html" class="sidebar-item"
+            ><i class="fa-solid fa-microphone-lines"></i
+            ><span>Manage Speakers</span></a
+          >
+          <a href="announcements.html" class="sidebar-item"
+            ><i class="fa-solid fa-bullhorn"></i><span>Announcements</span></a
+          >
+          <span class="sidebar-label">Account</span>
+          <a href="login.html" class="sidebar-item"
+            ><i class="fa-solid fa-right-from-bracket"></i
+            ><span>Logout</span></a
+          >
+        </nav>
+        <div class="sidebar-footer">
+          <div class="sidebar-user">
+            <div class="sidebar-avatar">A</div>
+            <div class="sidebar-user-info">
+              <div class="sidebar-user-name">Admin User</div>
+              <div class="sidebar-user-role">Administrator</div>
+            </div>
+            <a href="login.html" class="sidebar-logout-btn"
+              ><i class="fa-solid fa-right-from-bracket"></i
+            ></a>
+          </div>
+        </div>
+      </aside>
+
+      <div class="main">
+        <header class="top-header">
+          <div class="header-left">
+            <button class="hamburger-btn" id="hamburgerBtn">
+              <span></span><span></span><span></span>
+            </button>
+            <span class="header-title">Manage Papers</span>
+            <nav class="header-breadcrumb">
+              <span>Home</span><i class="fa-solid fa-chevron-right"></i
+              ><span>Papers</span>
+            </nav>
+          </div>
+          <div class="header-right">
+            <div class="header-search">
+              <i class="fa-solid fa-magnifying-glass"></i
+              ><input type="search" placeholder="Search..." />
+            </div>
+            <button class="header-action-btn">
+              <i class="fa-solid fa-bell"></i><span class="badge-dot"></span>
+            </button>
+            <div class="header-profile">
+              <div class="header-profile-avatar">A</div>
+              <div class="header-profile-info">
+                <span class="header-profile-name">Admin User</span
+                ><span class="header-profile-role">Administrator</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <section class="content">
+          <div class="page-header">
+            <h2>Manage Papers</h2>
+            <p>Review, accept or reject submitted conference research papers</p>
+          </div>
+
+          <div class="table-wrapper">
+            <!-- Toolbar -->
+            <div class="table-toolbar">
+              <div class="table-toolbar-top">
+                <h3>Submitted Papers</h3>
+                <div
+                  style="display: flex; gap: var(--space-sm); flex-wrap: wrap"
+                >
+                  <div class="table-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input
+                      type="text"
+                      id="paperSearch"
+                      placeholder="Search papers..."
+                    />
+                  </div>
+                  <select class="filter-select" aria-label="Filter by date">
+                    <option>All Dates</option>
+                    <option>This Week</option>
+                    <option>This Month</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Status Tabs -->
+            <div class="status-tabs">
+              <button class="status-tab active" data-status="all">
+                All (342)
+              </button>
+              <button class="status-tab" data-status="pending">
+                Pending (153)
+              </button>
+              <button class="status-tab" data-status="accepted">
+                Accepted (189)
+              </button>
+              <button class="status-tab" data-status="rejected">
+                Rejected (0)
+              </button>
+            </div>
+
+            <div class="table-scroll">
+              <table class="data-table" aria-label="Papers table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Paper Title</th>
+                    <th>Author</th>
+                    <th>Submission Date</th>
+                    <th>Category</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    class="paper-row"
+                    data-paper-id="p1"
+                    data-status="pending"
+                  >
+                    <td>1</td>
+                    <td class="paper-title-cell">
+                      <span class="title"
+                        >Advances in ML-based Image Recognition</span
+                      >
+                      <span class="id">ID: P-2025-001</span>
+                    </td>
+                    <td>Dr. Priya Sharma</td>
+                    <td>Mar 15, 2025</td>
+                    <td><span class="badge badge-info">AI / ML</span></td>
+                    <td><span class="badge badge-warning">Pending</span></td>
+                    <td>
+                      <div class="table-actions">
+                        <button
+                          class="btn btn-sm btn-success"
+                          onclick="acceptPaper('p1')"
+                          title="Accept"
+                        >
+                          <i class="fa-solid fa-check"></i>
+                        </button>
+                        <button
+                          class="btn btn-sm btn-danger"
+                          onclick="rejectPaper('p1')"
+                          title="Reject"
+                        >
+                          <i class="fa-solid fa-x"></i>
+                        </button>
+                        <button
+                          class="btn btn-sm btn-outline"
+                          onclick="openModal('viewPaperModal')"
+                          title="View"
+                        >
+                          <i class="fa-solid fa-eye"></i>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr
+                    class="paper-row"
+                    data-paper-id="p2"
+                    data-status="accepted"
+                  >
+                    <td>2</td>
+                    <td class="paper-title-cell">
+                      <span class="title"
+                        >Quantum Computing in Modern Cryptography</span
+                      >
+                      <span class="id">ID: P-2025-002</span>
+                    </td>
+                    <td>Rahul Kumar</td>
+                    <td>Mar 18, 2025</td>
+                    <td><span class="badge badge-accent">Security</span></td>
+                    <td><span class="badge badge-success">Accepted</span></td>
+                    <td>
+                      <div class="table-actions">
+                        <button
+                          class="btn btn-sm btn-success"
+                          onclick="acceptPaper('p2')"
+                          title="Accept"
+                        >
+                          <i class="fa-solid fa-check"></i>
+                        </button>
+                        <button
+                          class="btn btn-sm btn-danger"
+                          onclick="rejectPaper('p2')"
+                          title="Reject"
+                        >
+                          <i class="fa-solid fa-x"></i>
+                        </button>
+                        <button
+                          class="btn btn-sm btn-outline"
+                          onclick="openModal('viewPaperModal')"
+                          title="View"
+                        >
+                          <i class="fa-solid fa-eye"></i>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr
+                    class="paper-row"
+                    data-paper-id="p3"
+                    data-status="pending"
+                  >
+                    <td>3</td>
+                    <td class="paper-title-cell">
+                      <span class="title"
+                        >Blockchain-based Supply Chain Transparency</span
+                      >
+                      <span class="id">ID: P-2025-003</span>
+                    </td>
+                    <td>Anjali Menon</td>
+                    <td>Apr 2, 2025</td>
+                    <td><span class="badge badge-primary">Blockchain</span></td>
+                    <td><span class="badge badge-warning">Pending</span></td>
+                    <td>
+                      <div class="table-actions">
+                        <button
+                          class="btn btn-sm btn-success"
+                          onclick="acceptPaper('p3')"
+                          title="Accept"
+                        >
+                          <i class="fa-solid fa-check"></i>
+                        </button>
+                        <button
+                          class="btn btn-sm btn-danger"
+                          onclick="rejectPaper('p3')"
+                          title="Reject"
+                        >
+                          <i class="fa-solid fa-x"></i>
+                        </button>
+                        <button
+                          class="btn btn-sm btn-outline"
+                          onclick="openModal('viewPaperModal')"
+                          title="View"
+                        >
+                          <i class="fa-solid fa-eye"></i>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr
+                    class="paper-row"
+                    data-paper-id="p4"
+                    data-status="accepted"
+                  >
+                    <td>4</td>
+                    <td class="paper-title-cell">
+                      <span class="title"
+                        >Deep Learning for Medical Image Diagnosis</span
+                      >
+                      <span class="id">ID: P-2025-004</span>
+                    </td>
+                    <td>Vikram Singh</td>
+                    <td>Apr 10, 2025</td>
+                    <td><span class="badge badge-success">Healthcare</span></td>
+                    <td><span class="badge badge-success">Accepted</span></td>
+                    <td>
+                      <div class="table-actions">
+                        <button
+                          class="btn btn-sm btn-success"
+                          onclick="acceptPaper('p4')"
+                          title="Accept"
+                        >
+                          <i class="fa-solid fa-check"></i>
+                        </button>
+                        <button
+                          class="btn btn-sm btn-danger"
+                          onclick="rejectPaper('p4')"
+                          title="Reject"
+                        >
+                          <i class="fa-solid fa-x"></i>
+                        </button>
+                        <button
+                          class="btn btn-sm btn-outline"
+                          onclick="openModal('viewPaperModal')"
+                          title="View"
+                        >
+                          <i class="fa-solid fa-eye"></i>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr
+                    class="paper-row"
+                    data-paper-id="p5"
+                    data-status="pending"
+                  >
+                    <td>5</td>
+                    <td class="paper-title-cell">
+                      <span class="title"
+                        >IoT Security Challenges in Smart Cities</span
+                      >
+                      <span class="id">ID: P-2025-005</span>
+                    </td>
+                    <td>Nisha Patel</td>
+                    <td>Apr 22, 2025</td>
+                    <td><span class="badge badge-warning">IoT</span></td>
+                    <td><span class="badge badge-warning">Pending</span></td>
+                    <td>
+                      <div class="table-actions">
+                        <button
+                          class="btn btn-sm btn-success"
+                          onclick="acceptPaper('p5')"
+                          title="Accept"
+                        >
+                          <i class="fa-solid fa-check"></i>
+                        </button>
+                        <button
+                          class="btn btn-sm btn-danger"
+                          onclick="rejectPaper('p5')"
+                          title="Reject"
+                        >
+                          <i class="fa-solid fa-x"></i>
+                        </button>
+                        <button
+                          class="btn btn-sm btn-outline"
+                          onclick="openModal('viewPaperModal')"
+                          title="View"
+                        >
+                          <i class="fa-solid fa-eye"></i>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-pagination">
+              <span class="table-pagination-info"
+                >Showing 1-5 of 342 papers</span
+              >
+              <div class="table-pagination-btns">
+                <button class="page-btn" disabled>
+                  <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <button class="page-btn">
+                  <i class="fa-solid fa-chevron-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="admin-footer">
+          <p>&copy; 2025 AdminPanel. All rights reserved.</p>
+          <p>Conference Management System</p>
+        </footer>
+      </div>
+    </div>
+
+    <!-- View Paper Modal -->
+    <div class="modal-backdrop" id="viewPaperModal">
+      <div class="modal" style="max-width: 600px">
+        <div class="modal-header">
+          <h3><i class="fa-solid fa-file-lines"></i> Paper Details</h3>
+          <button class="modal-close" onclick="closeModal('viewPaperModal')">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <h4 style="margin-bottom: var(--space-sm)">
+            Advances in ML-based Image Recognition
+          </h4>
+          <div
+            style="
+              display: flex;
+              gap: var(--space-sm);
+              flex-wrap: wrap;
+              margin-bottom: var(--space-md);
+            "
+          >
+            <span class="badge badge-info">AI / ML</span>
+            <span class="badge badge-warning">Pending</span>
+          </div>
+          <div class="form-row cols-2" style="margin-bottom: var(--space-md)">
+            <div>
+              <p class="form-label">Author</p>
+              <p>Dr. Priya Sharma</p>
+            </div>
+            <div>
+              <p class="form-label">Submitted</p>
+              <p>Mar 15, 2025</p>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Abstract</label>
+            <p class="text-sm text-muted">
+              This paper presents an advanced approach to image recognition
+              using convolutional neural networks and transfer learning
+              techniques. The proposed methodology achieves 98.7% accuracy on
+              standard benchmark datasets, outperforming existing
+              state-of-the-art methods by a significant margin.
+            </p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" onclick="closeModal('viewPaperModal')">
+            Close
+          </button>
+          <button
+            class="btn btn-success"
+            onclick="
+              acceptPaper('p1');
+              closeModal('viewPaperModal');
+            "
+          >
+            <i class="fa-solid fa-check"></i> Accept
+          </button>
+          <button
+            class="btn btn-danger"
+            onclick="
+              rejectPaper('p1');
+              closeModal('viewPaperModal');
+            "
+          >
+            <i class="fa-solid fa-x"></i> Reject
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-container"></div>
+    <script>
+      function showToast(msg, type) {
+        const icons = {
+          success: "fa-check-circle",
+          error: "fa-circle-xmark",
+          warning: "fa-triangle-exclamation",
+        };
+        const c = document.querySelector(".toast-container");
+        const t = document.createElement("div");
+        t.className = "toast " + (type || "info");
+        t.innerHTML = `<i class="fa-solid ${icons[type] || "fa-circle-info"}"></i><span>${msg}</span>`;
+        c.appendChild(t);
+        setTimeout(() => {
+          t.style.opacity = "0";
+          setTimeout(() => t.remove(), 400);
+        }, 3000);
+      }
+      window.showToast = showToast;
+    </script>
+    <script src="assets/js/sidebar.js"></script>
+    <script src="assets/js/papers.js"></script>
+  </body>
+</html>

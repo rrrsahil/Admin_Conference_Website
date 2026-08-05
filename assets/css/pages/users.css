@@ -1,0 +1,28 @@
+/* ============================================
+   USERS PAGE CSS
+   ============================================ */
+
+.users-stats-row {
+  display: flex;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+  flex-wrap: wrap;
+}
+.users-stat-pill {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  box-shadow: var(--shadow-sm);
+}
+.users-stat-pill strong { color: var(--color-primary); font-size: var(--text-base); font-weight: var(--fw-bold); }
+.users-stat-pill span  { color: var(--color-text-muted); }
+
+/* Role badge variants */
+.role-admin   { background: #EEF1FF; color: var(--color-primary); }
+.role-user    { background: #CFFAFE; color: var(--color-accent-dark); }
+.role-reviewer{ background: #FEF3C7; color: #B45309; }

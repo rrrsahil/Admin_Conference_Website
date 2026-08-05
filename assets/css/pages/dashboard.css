@@ -1,0 +1,84 @@
+/* ============================================
+   DASHBOARD PAGE CSS
+   ============================================ */
+
+/* ── Welcome Banner ── */
+.welcome-banner {
+  background: linear-gradient(120deg, var(--color-primary) 0%, var(--color-accent-dark) 100%);
+  border-radius: var(--radius-xl);
+  padding: var(--space-lg) var(--space-xl);
+  margin-bottom: var(--space-lg);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.welcome-banner::before {
+  content: '';
+  position: absolute;
+  right: -40px;
+  top: -40px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.08);
+}
+.welcome-banner::after {
+  content: '';
+  position: absolute;
+  right: 60px;
+  bottom: -30px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.06);
+}
+.welcome-banner-content { position: relative; z-index: 1; }
+.welcome-banner h2 {
+  font-size: var(--text-2xl);
+  font-weight: var(--fw-extrabold);
+  color: #fff;
+  margin-bottom: 4px;
+}
+.welcome-banner p { opacity: .85; font-size: var(--text-sm); margin: 0; }
+.welcome-banner-date {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: var(--space-sm);
+  font-size: var(--text-xs);
+  opacity: .75;
+}
+
+/* ── Activity Feed ── */
+.activity-list { display: flex; flex-direction: column; gap: 0; }
+.activity-item {
+  display: flex;
+  gap: var(--space-md);
+  padding: var(--space-md) 0;
+  border-bottom: 1px solid var(--color-border-light);
+  position: relative;
+}
+.activity-item:last-child { border-bottom: none; }
+.activity-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-sm);
+  flex-shrink: 0;
+}
+.activity-icon.blue   { background: #EEF1FF; color: var(--color-primary); }
+.activity-icon.green  { background: #DCFCE7; color: var(--color-success); }
+.activity-icon.yellow { background: #FEF3C7; color: var(--color-warning); }
+.activity-icon.red    { background: #FEE2E2; color: var(--color-danger); }
+
+.activity-content { flex: 1; min-width: 0; }
+.activity-text {
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  line-height: var(--leading-snug);
+}
+.activity-text strong { color: var(--color-primary); font-weight: var(--fw-semibold); }
+.activity-time { font-size: var(--text-xs); color: var(--color-text-muted); margin-top: 2px; }

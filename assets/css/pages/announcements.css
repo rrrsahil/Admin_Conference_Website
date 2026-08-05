@@ -1,0 +1,33 @@
+/* ============================================
+   ANNOUNCEMENTS PAGE CSS
+   ============================================ */
+
+.announcements-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+}
+
+@media (min-width: 1024px) {
+  .announcements-layout {
+    grid-template-columns: 400px 1fr;
+    align-items: start;
+  }
+}
+
+.announcement-form-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-md));
+}
+.announcement-form-header {
+  background: linear-gradient(120deg, var(--color-primary), var(--color-primary-dark));
+  padding: var(--space-md) var(--space-lg);
+}
+.announcement-form-header h3 { color: #fff; margin: 0; font-size: var(--text-base); }
+.announcement-form-header p  { color: rgba(255,255,255,.75); font-size: var(--text-xs); margin: 4px 0 0; }
+.announcement-form-body { padding: var(--space-lg); }

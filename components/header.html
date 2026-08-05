@@ -1,0 +1,57 @@
+<!-- components/header.html — Include inside .main > header.top-header -->
+<header class="top-header" id="topHeader">
+  <!-- Left -->
+  <div class="header-left">
+    <button
+      class="hamburger-btn"
+      id="hamburgerBtn"
+      aria-label="Toggle sidebar"
+      aria-expanded="false"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <span class="header-title" id="pageTitle">Dashboard</span>
+    <nav class="header-breadcrumb" aria-label="Breadcrumb">
+      <span>Home</span>
+      <i class="fa-solid fa-chevron-right"></i>
+      <span id="breadcrumbPage">Dashboard</span>
+    </nav>
+  </div>
+
+  <!-- Right -->
+  <div class="header-right">
+    <div class="header-search" role="search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input
+        type="search"
+        placeholder="Search..."
+        aria-label="Search"
+        id="globalSearch"
+      />
+    </div>
+
+    <button
+      class="header-action-btn"
+      title="Notifications"
+      aria-label="Notifications"
+    >
+      <i class="fa-solid fa-bell"></i>
+      <span class="badge-dot"></span>
+    </button>
+
+    <div
+      class="header-profile"
+      role="button"
+      tabindex="0"
+      aria-label="Admin profile"
+    >
+      <div class="header-profile-avatar">A</div>
+      <div class="header-profile-info">
+        <span class="header-profile-name">Admin User</span>
+        <span class="header-profile-role">Administrator</span>
+      </div>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Admin Dashboard — Conference Management System"
+    />
+    <title>Dashboard | ConferenceAdmin</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="assets/css/base/variables.css" />
+    <link rel="stylesheet" href="assets/css/base/typography.css" />
+    <link rel="stylesheet" href="assets/css/base/main.css" />
+    <link rel="stylesheet" href="assets/css/components/sidebar.css" />
+    <link rel="stylesheet" href="assets/css/components/header.css" />
+    <link rel="stylesheet" href="assets/css/components/footer.css" />
+    <link rel="stylesheet" href="assets/css/components/cards.css" />
+    <link rel="stylesheet" href="assets/css/forms.css" />
+    <link rel="stylesheet" href="assets/css/responsive.css" />
+    <link rel="stylesheet" href="assets/css/pages/dashboard.css" />
+  </head>
+  <body>
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="admin-wrapper">
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <a href="dashboard.html" class="sidebar-brand">
+          <div class="sidebar-brand-icon">
+            <i class="fa-solid fa-layer-group"></i>
+          </div>
+          <div class="sidebar-brand-text">
+            <span class="sidebar-brand-name">AdminPanel</span>
+            <span class="sidebar-brand-sub">Conference System</span>
+          </div>
+        </a>
+        <nav class="sidebar-nav">
+          <span class="sidebar-label">Main Menu</span>
+          <a
+            href="dashboard.html"
+            class="sidebar-item active"
+            id="nav-dashboard"
+            ><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a
+          >
+          <a href="users.html" class="sidebar-item" id="nav-users"
+            ><i class="fa-solid fa-users"></i><span>Manage Users</span></a
+          >
+          <a href="papers.html" class="sidebar-item" id="nav-papers"
+            ><i class="fa-solid fa-file-lines"></i><span>Manage Papers</span
+            ><span class="sidebar-item-badge">3</span></a
+          >
+          <span class="sidebar-label">Content</span>
+          <a href="speakers.html" class="sidebar-item" id="nav-speakers"
+            ><i class="fa-solid fa-microphone-lines"></i
+            ><span>Manage Speakers</span></a
+          >
+          <a
+            href="announcements.html"
+            class="sidebar-item"
+            id="nav-announcements"
+            ><i class="fa-solid fa-bullhorn"></i><span>Announcements</span></a
+          >
+          <span class="sidebar-label">Account</span>
+          <a href="login.html" class="sidebar-item"
+            ><i class="fa-solid fa-right-from-bracket"></i
+            ><span>Logout</span></a
+          >
+        </nav>
+        <div class="sidebar-footer">
+          <div class="sidebar-user">
+            <div class="sidebar-avatar">A</div>
+            <div class="sidebar-user-info">
+              <div class="sidebar-user-name">Admin User</div>
+              <div class="sidebar-user-role">Administrator</div>
+            </div>
+            <a href="login.html" class="sidebar-logout-btn" title="Logout"
+              ><i class="fa-solid fa-right-from-bracket"></i
+            ></a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <div class="main">
+        <!-- Header -->
+        <header class="top-header">
+          <div class="header-left">
+            <button
+              class="hamburger-btn"
+              id="hamburgerBtn"
+              aria-label="Toggle sidebar"
+            >
+              <span></span><span></span><span></span>
+            </button>
+            <span class="header-title">Dashboard</span>
+            <nav class="header-breadcrumb">
+              <span>Home</span>
+              <i class="fa-solid fa-chevron-right"></i>
+              <span>Dashboard</span>
+            </nav>
+          </div>
+          <div class="header-right">
+            <div class="header-search">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input
+                type="search"
+                placeholder="Search..."
+                aria-label="Search"
+              />
+            </div>
+            <button class="header-action-btn" title="Notifications">
+              <i class="fa-solid fa-bell"></i>
+              <span class="badge-dot"></span>
+            </button>
+            <div class="header-profile">
+              <div class="header-profile-avatar">A</div>
+              <div class="header-profile-info">
+                <span class="header-profile-name">Admin User</span>
+                <span class="header-profile-role">Administrator</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Content -->
+        <section class="content">
+          <div class="page-header">
+            <h2>Dashboard Overview</h2>
+            <p id="liveClock">Loading...</p>
+          </div>
+
+          <!-- Welcome Banner -->
+          <div class="welcome-banner">
+            <div class="welcome-banner-content">
+              <h2>Good Morning, Admin! 👋</h2>
+              <p>Here's what's happening with your conference today.</p>
+              <div class="welcome-banner-date">
+                <i class="fa-regular fa-calendar"></i>
+                <span id="todayDate"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stat Cards -->
+          <div class="stat-cards-grid">
+            <div class="stat-card">
+              <div class="stat-card-icon blue">
+                <i class="fa-solid fa-users"></i>
+              </div>
+              <div class="stat-card-body">
+                <div class="stat-card-label">Total Users</div>
+                <div class="stat-card-value" data-target="1248">1,248</div>
+                <div class="stat-card-trend up">
+                  <i class="fa-solid fa-arrow-trend-up"></i> +12% this month
+                </div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-icon cyan">
+                <i class="fa-solid fa-file-lines"></i>
+              </div>
+              <div class="stat-card-body">
+                <div class="stat-card-label">Total Papers</div>
+                <div class="stat-card-value" data-target="342">342</div>
+                <div class="stat-card-trend up">
+                  <i class="fa-solid fa-arrow-trend-up"></i> +8% this week
+                </div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-icon green">
+                <i class="fa-solid fa-file-circle-check"></i>
+              </div>
+              <div class="stat-card-body">
+                <div class="stat-card-label">Accepted Papers</div>
+                <div class="stat-card-value" data-target="189">189</div>
+                <div class="stat-card-trend up">
+                  <i class="fa-solid fa-arrow-trend-up"></i> +5% from last
+                </div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-icon yellow">
+                <i class="fa-solid fa-clock"></i>
+              </div>
+              <div class="stat-card-body">
+                <div class="stat-card-label">Pending Papers</div>
+                <div class="stat-card-value" data-target="153">153</div>
+                <div class="stat-card-trend down">
+                  <i class="fa-solid fa-arrow-trend-down"></i> Review needed
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashboard Grid: Quick Actions + Activity -->
+          <div class="dashboard-grid">
+            <div>
+              <!-- Quick Actions -->
+              <div class="card" style="margin-bottom: var(--space-lg)">
+                <div class="card-header">
+                  <h3>
+                    <i
+                      class="fa-solid fa-bolt"
+                      style="color: var(--color-warning)"
+                    ></i>
+                    Quick Actions
+                  </h3>
+                </div>
+                <div class="card-body">
+                  <div class="quick-actions-grid">
+                    <a href="users.html" class="quick-action-card"
+                      ><i class="fa-solid fa-user-plus"></i
+                      ><span>Add User</span></a
+                    >
+                    <a href="papers.html" class="quick-action-card"
+                      ><i class="fa-solid fa-file-circle-plus"></i
+                      ><span>Review Papers</span></a
+                    >
+                    <a href="speakers.html" class="quick-action-card"
+                      ><i class="fa-solid fa-microphone"></i
+                      ><span>Add Speaker</span></a
+                    >
+                    <a href="announcements.html" class="quick-action-card"
+                      ><i class="fa-solid fa-bullhorn"></i
+                      ><span>Announce</span></a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="card">
+              <div class="card-header">
+                <h3>
+                  <i
+                    class="fa-solid fa-clock-rotate-left"
+                    style="color: var(--color-primary)"
+                  ></i>
+                  Recent Activity
+                </h3>
+                <a href="#" class="btn btn-sm btn-ghost">View All</a>
+              </div>
+              <div class="card-body" style="padding: var(--space-md)">
+                <div class="activity-list">
+                  <div class="activity-item">
+                    <div class="activity-icon green">
+                      <i class="fa-solid fa-check"></i>
+                    </div>
+                    <div class="activity-content">
+                      <div class="activity-text">
+                        <strong>Paper Accepted</strong>: "Advances in ML-based
+                        Image Recognition"
+                      </div>
+                      <div class="activity-time">
+                        <i class="fa-regular fa-clock"></i> 2 hours ago
+                      </div>
+                    </div>
+                  </div>
+                  <div class="activity-item">
+                    <div class="activity-icon blue">
+                      <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="activity-content">
+                      <div class="activity-text">
+                        <strong>New User Joined</strong>: Dr. Priya Sharma
+                        registered
+                      </div>
+                      <div class="activity-time">
+                        <i class="fa-regular fa-clock"></i> 4 hours ago
+                      </div>
+                    </div>
+                  </div>
+                  <div class="activity-item">
+                    <div class="activity-icon yellow">
+                      <i class="fa-solid fa-file"></i>
+                    </div>
+                    <div class="activity-content">
+                      <div class="activity-text">
+                        <strong>New Paper Submitted</strong>: "Quantum Computing
+                        in Cryptography"
+                      </div>
+                      <div class="activity-time">
+                        <i class="fa-regular fa-clock"></i> 6 hours ago
+                      </div>
+                    </div>
+                  </div>
+                  <div class="activity-item">
+                    <div class="activity-icon red">
+                      <i class="fa-solid fa-x"></i>
+                    </div>
+                    <div class="activity-content">
+                      <div class="activity-text">
+                        <strong>Paper Rejected</strong>: "Outdated Blockchain
+                        System Analysis"
+                      </div>
+                      <div class="activity-time">
+                        <i class="fa-regular fa-clock"></i> 1 day ago
+                      </div>
+                    </div>
+                  </div>
+                  <div class="activity-item">
+                    <div class="activity-icon blue">
+                      <i class="fa-solid fa-bullhorn"></i>
+                    </div>
+                    <div class="activity-content">
+                      <div class="activity-text">
+                        <strong>Announcement Published</strong>: "Registration
+                        Deadline Extended"
+                      </div>
+                      <div class="activity-time">
+                        <i class="fa-regular fa-clock"></i> 2 days ago
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="admin-footer">
+          <p>&copy; 2025 <a href="#">AdminPanel</a>. All rights reserved.</p>
+          <p>Conference Management System</p>
+        </footer>
+      </div>
+    </div>
+
+    <div class="toast-container"></div>
+    <script src="assets/js/sidebar.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+    <script>
+      document.getElementById("todayDate").textContent =
+        new Date().toLocaleDateString("en-IN", {
+          weekday: "long",
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        });
+    </script>
+  </body>
+</html>

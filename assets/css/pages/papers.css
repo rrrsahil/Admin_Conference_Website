@@ -1,0 +1,19 @@
+/* ============================================
+   PAPERS PAGE CSS
+   ============================================ */
+
+.paper-title-cell {
+  max-width: 260px;
+}
+.paper-title-cell .title {
+  font-weight: var(--fw-semibold);
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+.paper-title-cell .id {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}

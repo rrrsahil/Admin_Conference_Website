@@ -1,0 +1,225 @@
+/* ============================================
+   FORMS — SHARED FORM STYLES
+   ============================================ */
+
+/* ── Form Group ── */
+.form-group {
+  margin-bottom: var(--space-md);
+}
+.form-group:last-child { margin-bottom: 0; }
+
+.form-label {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: var(--fw-medium);
+  color: var(--color-text);
+  margin-bottom: var(--space-xs);
+}
+.form-label .required { color: var(--color-danger); margin-left: 2px; }
+
+/* ── Inputs ── */
+.form-control {
+  width: 100%;
+  padding: 10px var(--space-md);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background: var(--color-surface);
+  outline: none;
+  transition: all var(--transition-fast);
+}
+.form-control::placeholder { color: var(--color-text-light); }
+.form-control:hover  { border-color: var(--color-text-muted); }
+.form-control:focus  {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(51,78,172,.12);
+  background: #fff;
+}
+.form-control.error  { border-color: var(--color-danger); box-shadow: 0 0 0 3px rgba(239,68,68,.1); }
+.form-control.success{ border-color: var(--color-success); }
+
+textarea.form-control { resize: vertical; min-height: 100px; line-height: var(--leading-relaxed); }
+
+/* ── Input with Icon ── */
+.input-group {
+  position: relative;
+}
+.input-group .input-icon-left {
+  position: absolute;
+  left: var(--space-md);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  pointer-events: none;
+  font-size: var(--text-sm);
+}
+.input-group .input-icon-right {
+  position: absolute;
+  right: var(--space-md);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font-size: var(--text-sm);
+  transition: color var(--transition-fast);
+}
+.input-group .input-icon-right:hover { color: var(--color-primary); }
+.input-group.has-left-icon  .form-control { padding-left: 42px; }
+.input-group.has-right-icon .form-control { padding-right: 42px; }
+
+/* ── Select ── */
+select.form-control {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath fill='%236B7BA4' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--space-md) center;
+  padding-right: 40px;
+  cursor: pointer;
+}
+
+/* ── Checkbox / Radio ── */
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  cursor: pointer;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+.form-check input[type="checkbox"],
+.form-check input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+/* ── File Upload ── */
+.file-upload-area {
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  background: var(--color-surface-alt);
+}
+.file-upload-area:hover, .file-upload-area.dragover {
+  border-color: var(--color-primary);
+  background: rgba(51,78,172,.04);
+}
+.file-upload-area i { font-size: 2rem; color: var(--color-text-muted); margin-bottom: var(--space-sm); display: block; }
+.file-upload-area p { font-size: var(--text-sm); color: var(--color-text-muted); margin: 0; }
+.file-upload-area span { color: var(--color-primary); font-weight: var(--fw-medium); }
+
+/* ── Error / Helper Text ── */
+.form-error-text {
+  font-size: var(--text-xs);
+  color: var(--color-danger);
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.form-helper-text {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  margin-top: 4px;
+}
+
+/* ── Password Strength ── */
+.password-strength { margin-top: var(--space-sm); }
+.strength-bars {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+.strength-bar {
+  flex: 1;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--color-border);
+  transition: background var(--transition-fast);
+}
+.strength-bar.weak   { background: var(--color-danger); }
+.strength-bar.medium { background: var(--color-warning); }
+.strength-bar.strong { background: var(--color-success); }
+.strength-label {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  text-align: right;
+}
+
+/* ── Form Row ── */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+@media (min-width: 576px) {
+  .form-row.cols-2 { grid-template-columns: repeat(2,1fr); }
+  .form-row.cols-3 { grid-template-columns: repeat(3,1fr); }
+}
+
+/* ── Modal ── */
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(26,35,64,.6);
+  backdrop-filter: blur(4px);
+  z-index: var(--z-modal);
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+  overflow-y: auto;
+}
+.modal-backdrop.active { display: flex; }
+
+.modal {
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: modalFadeIn 0.25s ease;
+}
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: scale(.95) translateY(-10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-lg);
+  border-bottom: 1px solid var(--color-border-light);
+}
+.modal-header h3 { font-size: var(--text-lg); font-weight: var(--fw-bold); color: var(--color-text); margin: 0; }
+.modal-close {
+  width: 32px; height: 32px;
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-text-muted);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border: 1px solid var(--color-border-light);
+  font-size: var(--text-base);
+}
+.modal-close:hover { background: var(--color-danger); color: #fff; border-color: var(--color-danger); }
+
+.modal-body { padding: var(--space-lg); }
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  border-top: 1px solid var(--color-border-light);
+  background: var(--color-surface-alt);
+}

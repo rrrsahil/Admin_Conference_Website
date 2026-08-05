@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Announcements — Conference Management System"
+    />
+    <title>Announcements | ConferenceAdmin</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="assets/css/base/variables.css" />
+    <link rel="stylesheet" href="assets/css/base/typography.css" />
+    <link rel="stylesheet" href="assets/css/base/main.css" />
+    <link rel="stylesheet" href="assets/css/components/sidebar.css" />
+    <link rel="stylesheet" href="assets/css/components/header.css" />
+    <link rel="stylesheet" href="assets/css/components/footer.css" />
+    <link rel="stylesheet" href="assets/css/components/cards.css" />
+    <link rel="stylesheet" href="assets/css/forms.css" />
+    <link rel="stylesheet" href="assets/css/responsive.css" />
+    <link rel="stylesheet" href="assets/css/pages/announcements.css" />
+  </head>
+  <body>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <div class="admin-wrapper">
+      <aside class="sidebar" id="sidebar">
+        <a href="dashboard.html" class="sidebar-brand">
+          <div class="sidebar-brand-icon">
+            <i class="fa-solid fa-layer-group"></i>
+          </div>
+          <div class="sidebar-brand-text">
+            <span class="sidebar-brand-name">AdminPanel</span
+            ><span class="sidebar-brand-sub">Conference System</span>
+          </div>
+        </a>
+        <nav class="sidebar-nav">
+          <span class="sidebar-label">Main Menu</span>
+          <a href="dashboard.html" class="sidebar-item"
+            ><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a
+          >
+          <a href="users.html" class="sidebar-item"
+            ><i class="fa-solid fa-users"></i><span>Manage Users</span></a
+          >
+          <a href="papers.html" class="sidebar-item"
+            ><i class="fa-solid fa-file-lines"></i><span>Manage Papers</span
+            ><span class="sidebar-item-badge">3</span></a
+          >
+          <span class="sidebar-label">Content</span>
+          <a href="speakers.html" class="sidebar-item"
+            ><i class="fa-solid fa-microphone-lines"></i
+            ><span>Manage Speakers</span></a
+          >
+          <a href="announcements.html" class="sidebar-item active"
+            ><i class="fa-solid fa-bullhorn"></i><span>Announcements</span></a
+          >
+          <span class="sidebar-label">Account</span>
+          <a href="login.html" class="sidebar-item"
+            ><i class="fa-solid fa-right-from-bracket"></i
+            ><span>Logout</span></a
+          >
+        </nav>
+        <div class="sidebar-footer">
+          <div class="sidebar-user">
+            <div class="sidebar-avatar">A</div>
+            <div class="sidebar-user-info">
+              <div class="sidebar-user-name">Admin User</div>
+              <div class="sidebar-user-role">Administrator</div>
+            </div>
+            <a href="login.html" class="sidebar-logout-btn"
+              ><i class="fa-solid fa-right-from-bracket"></i
+            ></a>
+          </div>
+        </div>
+      </aside>
+
+      <div class="main">
+        <header class="top-header">
+          <div class="header-left">
+            <button class="hamburger-btn" id="hamburgerBtn">
+              <span></span><span></span><span></span>
+            </button>
+            <span class="header-title">Announcements</span>
+            <nav class="header-breadcrumb">
+              <span>Home</span><i class="fa-solid fa-chevron-right"></i
+              ><span>Announcements</span>
+            </nav>
+          </div>
+          <div class="header-right">
+            <div class="header-search">
+              <i class="fa-solid fa-magnifying-glass"></i
+              ><input type="search" placeholder="Search..." />
+            </div>
+            <button class="header-action-btn">
+              <i class="fa-solid fa-bell"></i><span class="badge-dot"></span>
+            </button>
+            <div class="header-profile">
+              <div class="header-profile-avatar">A</div>
+              <div class="header-profile-info">
+                <span class="header-profile-name">Admin User</span
+                ><span class="header-profile-role">Administrator</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <section class="content">
+          <div class="page-header">
+            <h2>Announcements</h2>
+            <p>
+              Create and manage conference announcements for all participants
+            </p>
+          </div>
+
+          <div class="announcements-layout">
+            <!-- Publish Form Card -->
+            <div class="announcement-form-card">
+              <div class="announcement-form-header">
+                <h3>
+                  <i class="fa-solid fa-bullhorn"></i> Publish Announcement
+                </h3>
+                <p>Broadcast a message to all conference participants</p>
+              </div>
+              <div class="announcement-form-body">
+                <form id="publishForm">
+                  <div class="form-group">
+                    <label class="form-label" for="announcementTitle"
+                      >Title <span class="required">*</span></label
+                    >
+                    <input
+                      class="form-control"
+                      type="text"
+                      id="announcementTitle"
+                      placeholder="Announcement title..."
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="announcementMsg"
+                      >Message <span class="required">*</span></label
+                    >
+                    <textarea
+                      class="form-control"
+                      id="announcementMsg"
+                      rows="5"
+                      placeholder="Write your announcement message here..."
+                      required
+                    ></textarea>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="announcementDate"
+                      >Date</label
+                    >
+                    <input
+                      class="form-control"
+                      type="date"
+                      id="announcementDate"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Priority</label>
+                    <select class="form-control">
+                      <option>Normal</option>
+                      <option>Important</option>
+                      <option>Urgent</option>
+                    </select>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fa-solid fa-paper-plane"></i> Publish Announcement
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Announcements List -->
+            <div>
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  justify-content: space-between;
+                  margin-bottom: var(--space-md);
+                "
+              >
+                <h3
+                  style="
+                    font-size: var(--text-lg);
+                    font-weight: var(--fw-semibold);
+                  "
+                >
+                  Published Announcements
+                </h3>
+                <span class="badge badge-primary" id="annCount"
+                  >3 announcements</span
+                >
+              </div>
+
+              <div id="announcementList">
+                <div class="announcement-card" data-ann-id="ann1">
+                  <div class="announcement-card-header">
+                    <h4 class="announcement-card-title">
+                      Registration Deadline Extended
+                    </h4>
+                    <span class="announcement-card-date"
+                      ><i class="fa-regular fa-calendar"></i> May 15, 2025</span
+                    >
+                  </div>
+                  <p class="announcement-card-msg">
+                    We are pleased to announce that the registration deadline
+                    for the International Conference on AI &amp; Technology 2025
+                    has been extended to May 31, 2025. Take advantage of the
+                    early bird pricing!
+                  </p>
+                  <div class="announcement-card-footer">
+                    <span class="badge badge-warning">Important</span>
+                    <div style="display: flex; gap: var(--space-sm)">
+                      <button
+                        class="btn btn-sm btn-ghost"
+                        onclick="openModal('editAnnModal')"
+                      >
+                        <i class="fa-solid fa-pen"></i> Edit
+                      </button>
+                      <button
+                        class="btn btn-sm btn-ghost"
+                        onclick="deleteAnnouncement('ann1')"
+                      >
+                        <i class="fa-solid fa-trash"></i> Delete
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="announcement-card" data-ann-id="ann2">
+                  <div class="announcement-card-header">
+                    <h4 class="announcement-card-title">
+                      Paper Submission Results Available
+                    </h4>
+                    <span class="announcement-card-date"
+                      ><i class="fa-regular fa-calendar"></i> Apr 28, 2025</span
+                    >
+                  </div>
+                  <p class="announcement-card-msg">
+                    Authors who submitted papers for review will receive
+                    notification of acceptance or rejection by May 10, 2025.
+                    Please check your registered email for updates.
+                  </p>
+                  <div class="announcement-card-footer">
+                    <span class="badge badge-info">Normal</span>
+                    <div style="display: flex; gap: var(--space-sm)">
+                      <button
+                        class="btn btn-sm btn-ghost"
+                        onclick="openModal('editAnnModal')"
+                      >
+                        <i class="fa-solid fa-pen"></i> Edit
+                      </button>
+                      <button
+                        class="btn btn-sm btn-ghost"
+                        onclick="deleteAnnouncement('ann2')"
+                      >
+                        <i class="fa-solid fa-trash"></i> Delete
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="announcement-card" data-ann-id="ann3">
+                  <div class="announcement-card-header">
+                    <h4 class="announcement-card-title">
+                      Keynote Speaker Lineup Announced
+                    </h4>
+                    <span class="announcement-card-date"
+                      ><i class="fa-regular fa-calendar"></i> Apr 10, 2025</span
+                    >
+                  </div>
+                  <p class="announcement-card-msg">
+                    We are excited to unveil our distinguished keynote speakers
+                    for ICAT 2025! The lineup includes world-renowned experts
+                    from IIT, IISC, Google DeepMind, and AIIMS. Visit the
+                    Speakers page for full bios.
+                  </p>
+                  <div class="announcement-card-footer">
+                    <span class="badge badge-success">Normal</span>
+                    <div style="display: flex; gap: var(--space-sm)">
+                      <button
+                        class="btn btn-sm btn-ghost"
+                        onclick="openModal('editAnnModal')"
+                      >
+                        <i class="fa-solid fa-pen"></i> Edit
+                      </button>
+                      <button
+                        class="btn btn-sm btn-ghost"
+                        onclick="deleteAnnouncement('ann3')"
+                      >
+                        <i class="fa-solid fa-trash"></i> Delete
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="admin-footer">
+          <p>&copy; 2025 AdminPanel. All rights reserved.</p>
+          <p>Conference Management System</p>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Edit Announcement Modal -->
+    <div class="modal-backdrop" id="editAnnModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3><i class="fa-solid fa-pen"></i> Edit Announcement</h3>
+          <button class="modal-close" onclick="closeModal('editAnnModal')">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Title</label>
+            <input
+              class="form-control"
+              type="text"
+              value="Registration Deadline Extended"
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-control" rows="4">
+We are pleased to announce that the registration deadline...</textarea
+            >
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" onclick="closeModal('editAnnModal')">
+            Cancel
+          </button>
+          <button
+            class="btn btn-primary"
+            onclick="
+              closeModal('editAnnModal');
+              showToast('Announcement updated!', 'success');
+            "
+          >
+            <i class="fa-solid fa-save"></i> Update
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-container"></div>
+    <script>
+      function showToast(msg, type) {
+        const icons = {
+          success: "fa-check-circle",
+          error: "fa-circle-xmark",
+          warning: "fa-triangle-exclamation",
+        };
+        const c = document.querySelector(".toast-container");
+        const t = document.createElement("div");
+        t.className = "toast " + (type || "info");
+        t.innerHTML = `<i class="fa-solid ${icons[type] || "fa-circle-info"}"></i><span>${msg}</span>`;
+        c.appendChild(t);
+        setTimeout(() => {
+          t.style.opacity = "0";
+          setTimeout(() => t.remove(), 400);
+        }, 3000);
+      }
+      window.showToast = showToast;
+    </script>
+    <script src="assets/js/sidebar.js"></script>
+    <script src="assets/js/announcements.js"></script>
+  </body>
+</html>
