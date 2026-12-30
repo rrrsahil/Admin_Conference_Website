@@ -8,6 +8,7 @@
       content="Manage Speakers — Conference Management System"
     />
     <title>Manage Speakers | ConferenceAdmin</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
@@ -69,7 +70,7 @@
               <div class="sidebar-user-name">Admin User</div>
               <div class="sidebar-user-role">Administrator</div>
             </div>
-            <a href="login.html" class="sidebar-logout-btn"
+            <a href="login.html" class="sidebar-logout-btn" title="Logout" aria-label="Logout"
               ><i class="fa-solid fa-right-from-bracket"></i
             ></a>
           </div>
@@ -79,7 +80,7 @@
       <div class="main">
         <header class="top-header">
           <div class="header-left">
-            <button class="hamburger-btn" id="hamburgerBtn">
+            <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle sidebar">
               <span></span><span></span><span></span>
             </button>
             <span class="header-title">Speakers</span>
@@ -91,9 +92,9 @@
           <div class="header-right">
             <div class="header-search">
               <i class="fa-solid fa-magnifying-glass"></i
-              ><input type="search" placeholder="Search..." />
+              ><input type="search" placeholder="Search..." aria-label="Search" />
             </div>
-            <button class="header-action-btn">
+            <button class="header-action-btn" title="Notifications" aria-label="Notifications">
               <i class="fa-solid fa-bell"></i><span class="badge-dot"></span>
             </button>
             <div class="header-profile">
@@ -120,162 +121,29 @@
             </button>
           </div>
 
-          <!-- Speaker Cards Grid -->
-          <div class="speaker-cards-grid">
-            <!-- Speaker Card 1 -->
-            <div class="speaker-card" data-speaker-id="s1">
-              <div class="speaker-card-img-wrapper">
-                <img
-                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=300&fit=crop"
-                  alt="Dr. Rajesh Iyer"
-                />
-              </div>
-              <div class="speaker-card-body">
-                <div class="speaker-card-name">Dr. Rajesh Iyer</div>
-                <div class="speaker-card-org">
-                  <i class="fa-solid fa-building-columns"></i> IIT Bombay
-                </div>
-                <span class="speaker-card-desig">Professor of AI &amp; ML</span>
-                <p class="speaker-card-bio">
-                  Leading researcher in artificial intelligence with 20+ years
-                  of experience. Author of 150+ papers in top-tier journals on
-                  deep learning and neural networks.
-                </p>
-              </div>
-              <div class="speaker-card-actions">
-                <button
-                  class="btn btn-sm btn-outline"
-                  onclick="openModal('editSpeakerModal')"
-                >
-                  <i class="fa-solid fa-pen"></i> Edit
-                </button>
-                <button
-                  class="btn btn-sm btn-danger"
-                  onclick="confirmSpeakerDelete('s1')"
-                >
-                  <i class="fa-solid fa-trash"></i> Delete
-                </button>
-              </div>
-            </div>
+          <!-- Speaker Cards Grid (Loaded from assets/data/speakers.json) -->
+          <div class="speaker-cards-grid" id="speakerCardsGrid"></div>
 
-            <!-- Speaker Card 2 -->
-            <div class="speaker-card" data-speaker-id="s2">
-              <div class="speaker-card-img-wrapper">
-                <img
-                  src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=300&fit=crop"
-                  alt="Prof. Sunita Rao"
-                />
-              </div>
-              <div class="speaker-card-body">
-                <div class="speaker-card-name">Prof. Sunita Rao</div>
-                <div class="speaker-card-org">
-                  <i class="fa-solid fa-building-columns"></i> IISC Bangalore
-                </div>
-                <span class="speaker-card-desig"
-                  >Director, Cybersecurity Lab</span
-                >
-                <p class="speaker-card-bio">
-                  World-renowned expert in quantum cryptography and network
-                  security. TEDx speaker and advisor to multiple government
-                  cyber agencies worldwide.
-                </p>
-              </div>
-              <div class="speaker-card-actions">
-                <button
-                  class="btn btn-sm btn-outline"
-                  onclick="openModal('editSpeakerModal')"
-                >
-                  <i class="fa-solid fa-pen"></i> Edit
-                </button>
-                <button
-                  class="btn btn-sm btn-danger"
-                  onclick="confirmSpeakerDelete('s2')"
-                >
-                  <i class="fa-solid fa-trash"></i> Delete
-                </button>
-              </div>
-            </div>
-
-            <!-- Speaker Card 3 -->
-            <div class="speaker-card" data-speaker-id="s3">
-              <div class="speaker-card-img-wrapper">
-                <img
-                  src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=300&fit=crop"
-                  alt="Dr. Arjun Mehta"
-                />
-              </div>
-              <div class="speaker-card-body">
-                <div class="speaker-card-name">Dr. Arjun Mehta</div>
-                <div class="speaker-card-org">
-                  <i class="fa-solid fa-industry"></i> Google DeepMind
-                </div>
-                <span class="speaker-card-desig"
-                  >Senior Research Scientist</span
-                >
-                <p class="speaker-card-bio">
-                  Pioneering researcher in reinforcement learning and robotics.
-                  Previously at MIT and Stanford. Holds 15+ patents in
-                  autonomous systems and AI ethics.
-                </p>
-              </div>
-              <div class="speaker-card-actions">
-                <button
-                  class="btn btn-sm btn-outline"
-                  onclick="openModal('editSpeakerModal')"
-                >
-                  <i class="fa-solid fa-pen"></i> Edit
-                </button>
-                <button
-                  class="btn btn-sm btn-danger"
-                  onclick="confirmSpeakerDelete('s3')"
-                >
-                  <i class="fa-solid fa-trash"></i> Delete
-                </button>
-              </div>
-            </div>
-
-            <!-- Speaker Card 4 -->
-            <div class="speaker-card" data-speaker-id="s4">
-              <div class="speaker-card-img-wrapper">
-                <img
-                  src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=300&fit=crop"
-                  alt="Dr. Meera Krishnan"
-                />
-              </div>
-              <div class="speaker-card-body">
-                <div class="speaker-card-name">Dr. Meera Krishnan</div>
-                <div class="speaker-card-org">
-                  <i class="fa-solid fa-hospital"></i> AIIMS Delhi
-                </div>
-                <span class="speaker-card-desig"
-                  >Head, Medical Informatics</span
-                >
-                <p class="speaker-card-bio">
-                  Innovative leader at the intersection of healthcare and
-                  technology. Pioneering AI applications in diagnostics with 10+
-                  clinical AI tools deployed across hospitals.
-                </p>
-              </div>
-              <div class="speaker-card-actions">
-                <button
-                  class="btn btn-sm btn-outline"
-                  onclick="openModal('editSpeakerModal')"
-                >
-                  <i class="fa-solid fa-pen"></i> Edit
-                </button>
-                <button
-                  class="btn btn-sm btn-danger"
-                  onclick="confirmSpeakerDelete('s4')"
-                >
-                  <i class="fa-solid fa-trash"></i> Delete
-                </button>
-              </div>
-            </div>
+          <!-- Speakers Pagination -->
+          <div
+            class="table-pagination"
+            id="speakersPagination"
+            style="
+              margin-top: var(--space-lg);
+              background: var(--color-surface);
+              border-radius: var(--radius-lg);
+              border: 1px solid var(--color-border-light);
+            "
+          >
+            <span class="table-pagination-info" id="speakersPaginationInfo"
+              >Loading speakers...</span
+            >
+            <div class="table-pagination-btns" id="speakersPaginationBtns"></div>
           </div>
         </section>
 
         <footer class="admin-footer">
-          <p>&copy; 2025 AdminPanel. All rights reserved.</p>
+          <p>&copy; 2026 <a href="dashboard.html">ConferenceAdmin</a>. All rights reserved.</p>
           <p>Conference Management System</p>
         </footer>
       </div>
@@ -294,45 +162,49 @@
           <form id="addSpeakerForm">
             <div class="form-row cols-2">
               <div class="form-group">
-                <label class="form-label"
+                <label class="form-label" for="speakerName"
                   >Full Name <span class="required">*</span></label
                 >
                 <input
                   class="form-control"
+                  id="speakerName"
                   type="text"
-                  placeholder="Dr. John Smith"
+                  placeholder="Dr. Ananya Verma"
                   required
                 />
               </div>
               <div class="form-group">
-                <label class="form-label"
+                <label class="form-label" for="speakerOrg"
                   >Organization <span class="required">*</span></label
                 >
                 <input
                   class="form-control"
+                  id="speakerOrg"
                   type="text"
-                  placeholder="MIT, Google..."
+                  placeholder="IIT Delhi, IISc Bengaluru..."
                   required
                 />
               </div>
             </div>
             <div class="form-group">
-              <label class="form-label"
+              <label class="form-label" for="speakerDesig"
                 >Designation <span class="required">*</span></label
               >
               <input
                 class="form-control"
+                id="speakerDesig"
                 type="text"
                 placeholder="Professor of Computer Science"
                 required
               />
             </div>
             <div class="form-group">
-              <label class="form-label"
+              <label class="form-label" for="speakerBio"
                 >Bio <span class="required">*</span></label
               >
               <textarea
                 class="form-control"
+                id="speakerBio"
                 placeholder="Short biography about the speaker..."
                 rows="3"
                 required
@@ -372,16 +244,13 @@
           </form>
         </div>
         <div class="modal-footer">
-          <button class="btn btn-ghost" onclick="closeModal('addSpeakerModal')">
+          <button type="button" class="btn btn-ghost" onclick="closeModal('addSpeakerModal')">
             Cancel
           </button>
           <button
+            type="submit"
+            form="addSpeakerForm"
             class="btn btn-primary"
-            onclick="
-              document
-                .getElementById('addSpeakerForm')
-                .dispatchEvent(new Event('submit'))
-            "
           >
             <i class="fa-solid fa-save"></i> Save Speaker
           </button>
@@ -401,27 +270,71 @@
         <div class="modal-body">
           <div class="form-row cols-2">
             <div class="form-group">
-              <label class="form-label">Full Name</label>
-              <input class="form-control" type="text" value="Dr. Rajesh Iyer" />
+              <label class="form-label" for="editSpeakerName">Full Name</label>
+              <input class="form-control" id="editSpeakerName" type="text" value="Dr. Rajesh Iyer" />
             </div>
             <div class="form-group">
-              <label class="form-label">Organization</label>
-              <input class="form-control" type="text" value="IIT Bombay" />
+              <label class="form-label" for="editSpeakerOrg">Organization</label>
+              <input class="form-control" id="editSpeakerOrg" type="text" value="IIT Bombay" />
             </div>
           </div>
           <div class="form-group">
-            <label class="form-label">Designation</label>
+            <label class="form-label" for="editSpeakerDesig">Designation</label>
             <input
               class="form-control"
+              id="editSpeakerDesig"
               type="text"
               value="Professor of AI &amp; ML"
             />
           </div>
           <div class="form-group">
-            <label class="form-label">Bio</label>
-            <textarea class="form-control" rows="3">
+            <label class="form-label" for="editSpeakerBio">Bio</label>
+            <textarea class="form-control" id="editSpeakerBio" rows="3">
 Leading researcher in artificial intelligence with 20+ years of experience...</textarea
             >
+          </div>
+          <div class="form-group">
+            <label class="form-label">Update Photo</label>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                gap: var(--space-md);
+                flex-wrap: wrap;
+              "
+            >
+              <img
+                id="editPhotoPreview"
+                src=""
+                alt="Current speaker photo"
+                style="
+                  width: 68px;
+                  height: 68px;
+                  border-radius: 50%;
+                  object-fit: cover;
+                  object-position: top center;
+                  border: 2px solid var(--color-border);
+                "
+              />
+              <div style="flex: 1; min-width: 180px">
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline"
+                  onclick="document.getElementById('editSpeakerPhoto').click()"
+                >
+                  <i class="fa-solid fa-camera"></i> Change Photo
+                </button>
+                <p class="text-xs text-muted" style="margin-top: 4px">
+                  JPG, PNG, WebP — Max 2MB
+                </p>
+                <input
+                  type="file"
+                  id="editSpeakerPhoto"
+                  accept="image/*"
+                  style="display: none"
+                />
+              </div>
+            </div>
           </div>
         </div>
         <div class="modal-footer">
@@ -433,10 +346,7 @@ Leading researcher in artificial intelligence with 20+ years of experience...</t
           </button>
           <button
             class="btn btn-primary"
-            onclick="
-              closeModal('editSpeakerModal');
-              showToast('Speaker updated!', 'success');
-            "
+            onclick="saveSpeakerEdit()"
           >
             <i class="fa-solid fa-save"></i> Update
           </button>
@@ -477,25 +387,7 @@ Leading researcher in artificial intelligence with 20+ years of experience...</t
     </div>
 
     <div class="toast-container"></div>
-    <script>
-      function showToast(msg, type) {
-        const icons = {
-          success: "fa-check-circle",
-          error: "fa-circle-xmark",
-          warning: "fa-triangle-exclamation",
-        };
-        const c = document.querySelector(".toast-container");
-        const t = document.createElement("div");
-        t.className = "toast " + (type || "info");
-        t.innerHTML = `<i class="fa-solid ${icons[type] || "fa-circle-info"}"></i><span>${msg}</span>`;
-        c.appendChild(t);
-        setTimeout(() => {
-          t.style.opacity = "0";
-          setTimeout(() => t.remove(), 400);
-        }, 3000);
-      }
-      window.showToast = showToast;
-    </script>
+    <script src="assets/js/utils.js"></script>
     <script src="assets/js/sidebar.js"></script>
     <script src="assets/js/speakers.js"></script>
   </body>

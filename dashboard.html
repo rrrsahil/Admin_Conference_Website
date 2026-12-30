@@ -8,6 +8,7 @@
       content="Admin Dashboard — Conference Management System"
     />
     <title>Dashboard | ConferenceAdmin</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
@@ -78,7 +79,7 @@
               <div class="sidebar-user-name">Admin User</div>
               <div class="sidebar-user-role">Administrator</div>
             </div>
-            <a href="login.html" class="sidebar-logout-btn" title="Logout"
+            <a href="login.html" class="sidebar-logout-btn" title="Logout" aria-label="Logout"
               ><i class="fa-solid fa-right-from-bracket"></i
             ></a>
           </div>
@@ -113,7 +114,7 @@
                 aria-label="Search"
               />
             </div>
-            <button class="header-action-btn" title="Notifications">
+            <button class="header-action-btn" title="Notifications" aria-label="Notifications">
               <i class="fa-solid fa-bell"></i>
               <span class="badge-dot"></span>
             </button>
@@ -137,7 +138,10 @@
           <!-- Welcome Banner -->
           <div class="welcome-banner">
             <div class="welcome-banner-content">
-              <h2>Good Morning, Admin! 👋</h2>
+              <h2>
+                <i class="fa-solid fa-hand-sparkles" style="margin-right: 6px"></i>
+                Welcome Back, Admin!
+              </h2>
               <p>Here's what's happening with your conference today.</p>
               <div class="welcome-banner-date">
                 <i class="fa-regular fa-calendar"></i>
@@ -198,11 +202,10 @@
             </div>
           </div>
 
-          <!-- Dashboard Grid: Quick Actions + Activity -->
+          <!-- Dashboard Grid: Quick Actions Row + Recent Activity Below -->
           <div class="dashboard-grid">
-            <div>
-              <!-- Quick Actions -->
-              <div class="card" style="margin-bottom: var(--space-lg)">
+            <!-- Quick Actions -->
+            <div class="card">
                 <div class="card-header">
                   <h3>
                     <i
@@ -233,7 +236,6 @@
                   </div>
                 </div>
               </div>
-            </div>
 
             <!-- Recent Activity -->
             <div class="card">
@@ -245,7 +247,7 @@
                   ></i>
                   Recent Activity
                 </h3>
-                <a href="#" class="btn btn-sm btn-ghost">View All</a>
+                <a href="papers.html" class="btn btn-sm btn-ghost">View All</a>
               </div>
               <div class="card-body" style="padding: var(--space-md)">
                 <div class="activity-list">
@@ -327,23 +329,15 @@
 
         <!-- Footer -->
         <footer class="admin-footer">
-          <p>&copy; 2025 <a href="#">AdminPanel</a>. All rights reserved.</p>
+          <p>&copy; 2026 <a href="dashboard.html">ConferenceAdmin</a>. All rights reserved.</p>
           <p>Conference Management System</p>
         </footer>
       </div>
     </div>
 
     <div class="toast-container"></div>
+    <script src="assets/js/utils.js"></script>
     <script src="assets/js/sidebar.js"></script>
     <script src="assets/js/dashboard.js"></script>
-    <script>
-      document.getElementById("todayDate").textContent =
-        new Date().toLocaleDateString("en-IN", {
-          weekday: "long",
-          year: "numeric",
-          month: "long",
-          day: "numeric",
-        });
-    </script>
   </body>
 </html>

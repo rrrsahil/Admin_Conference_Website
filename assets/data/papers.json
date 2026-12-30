@@ -1,0 +1,654 @@
+[
+  {
+    "id": "p1",
+    "code": "P-2026-001",
+    "title": "Advances in ML-based Image Recognition",
+    "track": "AI / ML",
+    "trackBadge": "badge-info",
+    "submitted": "Apr 22, 2026",
+    "status": "pending",
+    "pages": 8,
+    "size": "1.4 MB",
+    "authors": [
+      {
+        "name": "Dr. Priya Sharma",
+        "affiliation": "IIT Bombay",
+        "email": "priya.sharma@iitb.ac.in",
+        "corresponding": true
+      },
+      {
+        "name": "Dr. Vikram Rao",
+        "affiliation": "IISc Bengaluru",
+        "email": "vikram.rao@iisc.ac.in",
+        "corresponding": false
+      },
+      {
+        "name": "Ananya Iyer",
+        "affiliation": "IIT Madras",
+        "email": "ananya.iyer@iitm.ac.in",
+        "corresponding": false
+      }
+    ],
+    "abstract": "This paper presents an advanced hybrid vision-transformer and convolutional architecture for high-accuracy image recognition under low-light and occluded conditions.",
+    "keywords": "Deep Learning, Vision Transformers, Image Recognition",
+    "excerpt": "Combining localized convolutional inductive biases with global self-attention yields superior robustness across Indian traffic-scene benchmarks.",
+    "comments": [
+      {
+        "reviewer": "PC Reviewer #1 (Prof. S. Kulkarni)",
+        "score": 5,
+        "visibility": "shared",
+        "date": "Apr 23, 2026",
+        "text": "Strong experimental methodology and clear ablation tables."
+      }
+    ]
+  },
+  {
+    "id": "p2",
+    "code": "P-2026-002",
+    "title": "Quantum Computing in Modern Cryptography",
+    "track": "Security",
+    "trackBadge": "badge-accent",
+    "submitted": "Apr 19, 2026",
+    "status": "accepted",
+    "pages": 10,
+    "size": "1.8 MB",
+    "authors": [
+      {
+        "name": "Rahul Kumar",
+        "affiliation": "IIT Delhi",
+        "email": "rahul.kumar@iitd.ac.in",
+        "corresponding": true
+      },
+      {
+        "name": "Dr. Kavita Deshmukh",
+        "affiliation": "TIFR Mumbai",
+        "email": "kavita.d@tifr.res.in",
+        "corresponding": false
+      }
+    ],
+    "abstract": "We analyze post-quantum lattice-based key encapsulation mechanisms for national digital payment infrastructure.",
+    "keywords": "Post-Quantum Cryptography, Lattice Security, TLS 1.3",
+    "excerpt": "Transitioning critical financial gateways to NIST-standardized post-quantum primitives is essential for long-term cryptographic resilience.",
+    "comments": [
+      {
+        "reviewer": "PC Reviewer #3 (Prof. Sunita Rao)",
+        "score": 5,
+        "visibility": "shared",
+        "date": "Apr 20, 2026",
+        "text": "Comprehensive security proofs and realistic deployment benchmarks."
+      }
+    ]
+  },
+  {
+    "id": "p3",
+    "code": "P-2026-003",
+    "title": "Blockchain-based Supply Chain Transparency",
+    "track": "Blockchain",
+    "trackBadge": "badge-primary",
+    "submitted": "Apr 15, 2026",
+    "status": "pending",
+    "pages": 7,
+    "size": "1.1 MB",
+    "authors": [
+      {
+        "name": "Anjali Menon",
+        "affiliation": "NIT Calicut",
+        "email": "anjali.menon@nitc.ac.in",
+        "corresponding": true
+      },
+      {
+        "name": "Rohan Verma",
+        "affiliation": "IIIT Hyderabad",
+        "email": "rohan.v@iiit.ac.in",
+        "corresponding": false
+      }
+    ],
+    "abstract": "This study introduces a permissioned Hyperledger Fabric framework for end-to-end agricultural cold-chain traceability.",
+    "keywords": "Blockchain, Supply Chain, Hyperledger Fabric",
+    "excerpt": "Our three-tier ledger architecture separates sensor telemetry from regulatory audit proofs, achieving 1,450 TPS.",
+    "comments": [
+      {
+        "reviewer": "PC Reviewer #1 (Dr. A. Banerjee)",
+        "score": 3,
+        "visibility": "shared",
+        "date": "Apr 17, 2026",
+        "text": "Interesting use case; clarify storage overhead over a 12-month simulation."
+      }
+    ]
+  },
+  {
+    "id": "p4",
+    "code": "P-2026-004",
+    "title": "Deep Learning for Medical Image Diagnosis",
+    "track": "Healthcare",
+    "trackBadge": "badge-success",
+    "submitted": "Apr 08, 2026",
+    "status": "accepted",
+    "pages": 9,
+    "size": "2.1 MB",
+    "authors": [
+      {
+        "name": "Vikram Singh",
+        "affiliation": "AIIMS New Delhi",
+        "email": "vikram.singh@aiims.edu",
+        "corresponding": true
+      },
+      {
+        "name": "Dr. Meera Krishnan",
+        "affiliation": "AIIMS New Delhi",
+        "email": "meera.k@aiims.edu",
+        "corresponding": false
+      }
+    ],
+    "abstract": "We present a federated learning pipeline for multi-hospital chest radiograph triage preserving patient privacy.",
+    "keywords": "Medical Imaging, Federated Learning, Clinical AI",
+    "excerpt": "Site-adaptive batch normalization maintains high AUC across four clinical centers.",
+    "comments": [
+      {
+        "reviewer": "PC Reviewer #4 (Dr. N. Gupta)",
+        "score": 5,
+        "visibility": "shared",
+        "date": "Apr 11, 2026",
+        "text": "Clinically impactful work with strong ethical and privacy evaluation."
+      }
+    ]
+  },
+  {
+    "id": "p5",
+    "code": "P-2026-005",
+    "title": "IoT Security Challenges in Smart Cities",
+    "track": "IoT",
+    "trackBadge": "badge-warning",
+    "submitted": "Apr 02, 2026",
+    "status": "pending",
+    "pages": 6,
+    "size": "980 KB",
+    "authors": [
+      {
+        "name": "Nisha Patel",
+        "affiliation": "IIT Gandhinagar",
+        "email": "nisha.patel@iitgn.ac.in",
+        "corresponding": true
+      },
+      {
+        "name": "Karan Malhotra",
+        "affiliation": "DTU Delhi",
+        "email": "karan.m@dtu.ac.in",
+        "corresponding": false
+      }
+    ],
+    "abstract": "A systematic threat taxonomy and lightweight anomaly-detection protocol for municipal LoRaWAN sensor networks.",
+    "keywords": "IoT Security, Smart Cities, LoRaWAN",
+    "excerpt": "We evaluate a 12 KB edge intrusion classifier capable of detecting spoofing attacks in real time.",
+    "comments": []
+  },
+  {
+    "id": "p6",
+    "code": "P-2026-006",
+    "title": "Multilingual Indic Speech Recognition via Self-Supervision",
+    "track": "NLP / Speech",
+    "trackBadge": "badge-info",
+    "submitted": "Apr 14, 2026",
+    "status": "revision",
+    "pages": 8,
+    "size": "1.5 MB",
+    "authors": [
+      {
+        "name": "Dr. Aditya Joshi",
+        "affiliation": "IIT Bombay",
+        "email": "aditya.joshi@iitb.ac.in",
+        "corresponding": true
+      },
+      {
+        "name": "Divya Menon",
+        "affiliation": "IIIT Hyderabad",
+        "email": "divya.m@iiit.ac.in",
+        "corresponding": false
+      }
+    ],
+    "abstract": "We pre-train a self-supervised conformer encoder across 12 scheduled Indian languages.",
+    "keywords": "Indic ASR, Self-Supervised Learning, Speech",
+    "excerpt": "Our language-agnostic acoustic tokenizer reduces Word Error Rate by 19% on code-switched speech.",
+    "comments": [
+      {
+        "reviewer": "PC Reviewer #2 (Dr. R. Nair)",
+        "score": 3,
+        "visibility": "shared",
+        "date": "Apr 16, 2026",
+        "text": "Add out-of-domain noisy telephone test results."
+      }
+    ]
+  },
+  {
+    "id": "p7",
+    "code": "P-2026-007",
+    "title": "Legacy Consensus Protocol Comparison Study",
+    "track": "Systems",
+    "trackBadge": "badge-primary",
+    "submitted": "Mar 29, 2026",
+    "status": "rejected",
+    "pages": 5,
+    "size": "820 KB",
+    "authors": [
+      {
+        "name": "Rohan Kapoor",
+        "affiliation": "DTU Delhi",
+        "email": "rohan.kapoor@dtu.ac.in",
+        "corresponding": true
+      },
+      {
+        "name": "Manish Tiwari",
+        "affiliation": "NSUT Delhi",
+        "email": "manish.t@nsut.ac.in",
+        "corresponding": false
+      }
+    ],
+    "abstract": "A comparative survey of PBFT and Raft consensus latency across small-cluster local area networks.",
+    "keywords": "Consensus, Distributed Systems, Raft",
+    "excerpt": "We measure round-trip commit times under synthetic packet loss.",
+    "comments": [
+      {
+        "reviewer": "PC Reviewer #1 (Prof. S. Kulkarni)",
+        "score": 2,
+        "visibility": "shared",
+        "date": "Apr 03, 2026",
+        "text": "Insufficient experimental novelty."
+      }
+    ]
+  },
+  {
+    "id": "p8",
+    "code": "P-2026-008",
+    "title": "Edge AI Accelerators for Rural Telemedicine",
+    "track": "Healthcare",
+    "trackBadge": "badge-success",
+    "submitted": "Apr 21, 2026",
+    "status": "accepted",
+    "pages": 9,
+    "size": "1.9 MB",
+    "authors": [
+      {
+        "name": "Dr. Meera Krishnan",
+        "affiliation": "AIIMS New Delhi",
+        "email": "meera.k@aiims.edu",
+        "corresponding": true
+      },
+      {
+        "name": "Prof. Karthik Subramanian",
+        "affiliation": "IIT Madras",
+        "email": "karthik@iitm.ac.in",
+        "corresponding": false
+      }
+    ],
+    "abstract": "We deploy quantized ophthalmic screening models on solar-powered RISC-V edge nodes across 18 primary health centers.",
+    "keywords": "Edge AI, Telemedicine, Quantization",
+    "excerpt": "Field deployment metrics across 2,400 patient screenings demonstrate 96.4% sensitivity.",
+    "comments": [
+      {
+        "reviewer": "PC Reviewer #4 (Dr. N. Gupta)",
+        "score": 5,
+        "visibility": "shared",
+        "date": "Apr 22, 2026",
+        "text": "Outstanding real-world field validation."
+      }
+    ]
+  },
+  {
+    "id": "p9",
+    "code": "P-2026-009",
+    "title": "Energy-Aware Scheduling for Sovereign AI Clusters",
+    "track": "Systems",
+    "trackBadge": "badge-primary",
+    "submitted": "Apr 23, 2026",
+    "status": "pending",
+    "pages": 10,
+    "size": "2.0 MB",
+    "authors": [
+      {
+        "name": "Dr. Siddharth Verma",
+        "affiliation": "IIT Kanpur",
+        "email": "s.verma@iitk.ac.in",
+        "corresponding": true
+      },
+      {
+        "name": "Harsh Vardhan",
+        "affiliation": "IIT Kanpur",
+        "email": "harsh.v@iitk.ac.in",
+        "corresponding": false
+      }
+    ],
+    "abstract": "We introduce a carbon-aware GPU job scheduler that aligns transformer training checkpoints with solar grid availability.",
+    "keywords": "Green AI, GPU Scheduling, Sustainable Computing",
+    "excerpt": "Dynamic power-capping combined with elastic batching cuts energy costs by 22%.",
+    "comments": [
+      {
+        "reviewer": "PC Reviewer #5 (Prof. K. Subramanian)",
+        "score": 4,
+        "visibility": "shared",
+        "date": "Apr 24, 2026",
+        "text": "Timely systems paper with reproducible Slurm patches."
+      }
+    ]
+  },
+  {
+    "id": "p10",
+    "code": "P-2026-010",
+    "title": "Explainable Credit Scoring for Microfinance Inclusion",
+    "track": "AI / ML",
+    "trackBadge": "badge-info",
+    "submitted": "Apr 17, 2026",
+    "status": "revision",
+    "pages": 8,
+    "size": "1.3 MB",
+    "authors": [
+      {
+        "name": "Sneha Kulkarni",
+        "affiliation": "IIIT Hyderabad",
+        "email": "sneha.k@iiit.ac.in",
+        "corresponding": true
+      },
+      {
+        "name": "Dr. Ananya Chatterjee",
+        "affiliation": "ISI Kolkata",
+        "email": "ananya.c@isical.ac.in",
+        "corresponding": false
+      }
+    ],
+    "abstract": "We propose a monotonic gradient-boosted model with Shapley recourse explanations for microcredit underwriting.",
+    "keywords": "Explainable AI, Financial Inclusion, Fairness",
+    "excerpt": "Counterfactual recourse guarantees ensure applicants receive actionable feedback.",
+    "comments": [
+      {
+        "reviewer": "PC Reviewer #3 (Dr. R. Iyer)",
+        "score": 3,
+        "visibility": "shared",
+        "date": "Apr 19, 2026",
+        "text": "Include sensitivity analysis on regional demographic parity."
+      }
+    ]
+  },
+  {
+    "id": "p11",
+    "code": "P-2026-011",
+    "title": "Satellite-Derived Crop Yield Forecasting in Monsoon Regions",
+    "track": "AI / ML",
+    "trackBadge": "badge-info",
+    "submitted": "Apr 12, 2026",
+    "status": "accepted",
+    "pages": 9,
+    "size": "2.4 MB",
+    "authors": [
+      {
+        "name": "Dr. Rajesh Iyer",
+        "affiliation": "IIT Bombay",
+        "email": "rajesh.iyer@iitb.ac.in",
+        "corresponding": true
+      },
+      {
+        "name": "Pooja Nair",
+        "affiliation": "CUSAT Kochi",
+        "email": "pooja.nair@cusat.ac.in",
+        "corresponding": false
+      }
+    ],
+    "abstract": "Fusing Sentinel-2 multispectral imagery with IMD rainfall grids for district-level paddy yield forecasting.",
+    "keywords": "AgriTech, Remote Sensing, Spatio-Temporal ML",
+    "excerpt": "Temporal attention over 16-day NDVI composites reduces RMSE by 18% across six states.",
+    "comments": []
+  },
+  {
+    "id": "p12",
+    "code": "P-2026-012",
+    "title": "Zero-Trust Microsegmentation for University Campuses",
+    "track": "Security",
+    "trackBadge": "badge-accent",
+    "submitted": "Apr 05, 2026",
+    "status": "accepted",
+    "pages": 7,
+    "size": "1.2 MB",
+    "authors": [
+      {
+        "name": "Prof. Sunita Rao",
+        "affiliation": "IISc Bengaluru",
+        "email": "sunita.rao@iisc.ac.in",
+        "corresponding": true
+      },
+      {
+        "name": "Karan Malhotra",
+        "affiliation": "DTU Delhi",
+        "email": "karan.m@dtu.ac.in",
+        "corresponding": false
+      }
+    ],
+    "abstract": "An eBPF-driven identity-aware firewall architecture for multi-tenant academic research networks.",
+    "keywords": "Zero-Trust, eBPF, Network Security",
+    "excerpt": "Policy enforcement at the kernel socket layer adds less than 40 microseconds of latency.",
+    "comments": []
+  },
+  {
+    "id": "p13",
+    "code": "P-2026-013",
+    "title": "Low-Power LoRaWAN Mesh for Himalayan Landslide Alerts",
+    "track": "IoT",
+    "trackBadge": "badge-warning",
+    "submitted": "Apr 11, 2026",
+    "status": "pending",
+    "pages": 8,
+    "size": "1.6 MB",
+    "authors": [
+      {
+        "name": "Prof. Karthik Subramanian",
+        "affiliation": "IIT Madras",
+        "email": "karthik@iitm.ac.in",
+        "corresponding": true
+      },
+      {
+        "name": "Nisha Patel",
+        "affiliation": "IIT Gandhinagar",
+        "email": "nisha.patel@iitgn.ac.in",
+        "corresponding": false
+      }
+    ],
+    "abstract": "Solar-harvesting tilt and pore-pressure sensor nodes communicating over multi-hop LoRaWAN in steep terrain.",
+    "keywords": "Disaster Monitoring, LoRaWAN, Edge Sensors",
+    "excerpt": "Adaptive spreading-factor scheduling extends battery autonomy beyond 14 months.",
+    "comments": []
+  },
+  {
+    "id": "p14",
+    "code": "P-2026-014",
+    "title": "Bilingual Legal Document Summarization for High Courts",
+    "track": "NLP / Speech",
+    "trackBadge": "badge-info",
+    "submitted": "Apr 07, 2026",
+    "status": "accepted",
+    "pages": 10,
+    "size": "1.7 MB",
+    "authors": [
+      {
+        "name": "Dr. Nandini Sengupta",
+        "affiliation": "Microsoft Research India",
+        "email": "nandini.s@microsoft.com",
+        "corresponding": true
+      },
+      {
+        "name": "Suresh Iyer",
+        "affiliation": "IIT Madras",
+        "email": "suresh.iyer@iitm.ac.in",
+        "corresponding": false
+      }
+    ],
+    "abstract": "Hierarchical extractive-abstractive summarization of Indian appellate judgments with citation grounding.",
+    "keywords": "Legal NLP, Summarization, Hallucination Mitigation",
+    "excerpt": "Citation-constrained decoding reduces factual drift by 41% on bilingual case law.",
+    "comments": []
+  },
+  {
+    "id": "p15",
+    "code": "P-2026-015",
+    "title": "Differential Privacy in National Health Registries",
+    "track": "Healthcare",
+    "trackBadge": "badge-success",
+    "submitted": "Apr 01, 2026",
+    "status": "revision",
+    "pages": 8,
+    "size": "1.3 MB",
+    "authors": [
+      {
+        "name": "Dr. Ananya Chatterjee",
+        "affiliation": "ISI Kolkata",
+        "email": "ananya.c@isical.ac.in",
+        "corresponding": true
+      },
+      {
+        "name": "Vikram Singh",
+        "affiliation": "AIIMS New Delhi",
+        "email": "vikram.singh@aiims.edu",
+        "corresponding": false
+      }
+    ],
+    "abstract": "Calibrating Renyi differential privacy budgets for epidemiological dashboard queries.",
+    "keywords": "Differential Privacy, Health Informatics, Epidemiology",
+    "excerpt": "Hierarchical query caching preserves utility for district-level disease surveillance.",
+    "comments": []
+  },
+  {
+    "id": "p16",
+    "code": "P-2026-016",
+    "title": "RISC-V Vector Extensions for On-Device LLM Quantization",
+    "track": "Systems",
+    "trackBadge": "badge-primary",
+    "submitted": "Apr 16, 2026",
+    "status": "pending",
+    "pages": 9,
+    "size": "1.5 MB",
+    "authors": [
+      {
+        "name": "Prof. Vivek Kulkarni",
+        "affiliation": "IIT Kanpur",
+        "email": "vivek.k@iitk.ac.in",
+        "corresponding": true
+      },
+      {
+        "name": "Harsh Vardhan",
+        "affiliation": "IIT Kanpur",
+        "email": "harsh.v@iitk.ac.in",
+        "corresponding": false
+      }
+    ],
+    "abstract": "Custom INT4 matrix-multiply kernels targeting open-source RISC-V vector processors.",
+    "keywords": "RISC-V, LLM Inference, Hardware Acceleration",
+    "excerpt": "Achieves 2.8x token-per-second speedup on 3B parameter models.",
+    "comments": []
+  },
+  {
+    "id": "p17",
+    "code": "P-2026-017",
+    "title": "Static Analysis of Smart Contract Reentrancy Patterns",
+    "track": "Blockchain",
+    "trackBadge": "badge-primary",
+    "submitted": "Mar 27, 2026",
+    "status": "rejected",
+    "pages": 6,
+    "size": "910 KB",
+    "authors": [
+      {
+        "name": "Rohan Kapoor",
+        "affiliation": "DTU Delhi",
+        "email": "rohan.kapoor@dtu.ac.in",
+        "corresponding": true
+      }
+    ],
+    "abstract": "Rule-based AST scanning for Solidity contracts on EVM-compatible testnets.",
+    "keywords": "Smart Contracts, Static Analysis, Solidity",
+    "excerpt": "Evaluated on 400 open-source DeFi contracts with 7% false-positive rate.",
+    "comments": []
+  },
+  {
+    "id": "p18",
+    "code": "P-2026-018",
+    "title": "Autonomous Warehouse Navigation with Sim-to-Real RL",
+    "track": "AI / ML",
+    "trackBadge": "badge-info",
+    "submitted": "Apr 20, 2026",
+    "status": "accepted",
+    "pages": 10,
+    "size": "2.3 MB",
+    "authors": [
+      {
+        "name": "Dr. Arjun Mehta",
+        "affiliation": "Google DeepMind India",
+        "email": "arjun.mehta@deepmind.com",
+        "corresponding": true
+      },
+      {
+        "name": "Dr. Priya Sharma",
+        "affiliation": "IIT Bombay",
+        "email": "priya.sharma@iitb.ac.in",
+        "corresponding": false
+      }
+    ],
+    "abstract": "Domain-randomized lidar-inertial reinforcement learning policies transferred zero-shot to omnidirectional AGVs.",
+    "keywords": "Reinforcement Learning, Robotics, Sim-to-Real",
+    "excerpt": "Reduces collision rates by 64% in dynamic human-shared fulfillment aisles.",
+    "comments": []
+  },
+  {
+    "id": "p19",
+    "code": "P-2026-019",
+    "title": "Real-Time Traffic Signal Control via Graph Attention",
+    "track": "IoT",
+    "trackBadge": "badge-warning",
+    "submitted": "Apr 18, 2026",
+    "status": "pending",
+    "pages": 8,
+    "size": "1.4 MB",
+    "authors": [
+      {
+        "name": "Prof. Arvind Deshmukh",
+        "affiliation": "NIT Surathkal",
+        "email": "arvind.d@nitk.edu.in",
+        "corresponding": true
+      },
+      {
+        "name": "Sneha Kulkarni",
+        "affiliation": "IIIT Hyderabad",
+        "email": "sneha.k@iiit.ac.in",
+        "corresponding": false
+      }
+    ],
+    "abstract": "Coordinated multi-intersection signal phasing using inductive loop and camera queue embeddings.",
+    "keywords": "Smart Mobility, Graph Neural Networks, Traffic Control",
+    "excerpt": "Simulated across Bengaluru Silk Board corridor, lowering average wait time by 21%.",
+    "comments": []
+  },
+  {
+    "id": "p20",
+    "code": "P-2026-020",
+    "title": "Adversarial Robustness in Biometric Aadhaar Verification",
+    "track": "Security",
+    "trackBadge": "badge-accent",
+    "submitted": "Apr 13, 2026",
+    "status": "accepted",
+    "pages": 9,
+    "size": "1.6 MB",
+    "authors": [
+      {
+        "name": "Rahul Kumar",
+        "affiliation": "IIT Delhi",
+        "email": "rahul.kumar@iitd.ac.in",
+        "corresponding": true
+      },
+      {
+        "name": "Prof. Sunita Rao",
+        "affiliation": "IISc Bengaluru",
+        "email": "sunita.rao@iisc.ac.in",
+        "corresponding": false
+      }
+    ],
+    "abstract": "Liveness detection and presentation-attack mitigation for optical fingerprint and iris terminals.",
+    "keywords": "Biometrics, Presentation Attack Detection, Security",
+    "excerpt": "Multi-spectral reflection cues detect silicone spoofs with 99.3% accuracy.",
+    "comments": []
+  }
+]

@@ -1,63 +1,161 @@
 /* jshint esversion: 6 */
 /**
- * announcements.js — Publish form, edit/delete announcements
+ * announcements.js — Loads announcements from assets/data/announcements.json; publish, edit, delete
  */
 
 (function () {
-  'use strict';
+  "use strict";
 
-  window.openModal  = window.openModal  || function (id) { const m = document.getElementById(id); if (m) m.classList.add('active');    };
-  window.closeModal = window.closeModal || function (id) { const m = document.getElementById(id); if (m) m.classList.remove('active'); };
+  let announcementsList = [];
+  let editingAnnId = null;
+  const listEl = document.getElementById("announcementList");
 
-  document.querySelectorAll('.modal-backdrop').forEach(function (b) {
-    b.addEventListener('click', function (e) { if (e.target === b) b.classList.remove('active'); });
-  });
+  const badgeMap = {
+    Normal: "badge-info",
+    Important: "badge-warning",
+    Urgent: "badge-danger",
+  };
 
-  /* ── Publish Form ── */
-  const publishForm = document.getElementById('publishForm');
-  if (publishForm) {
-    publishForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      const title = document.getElementById('announcementTitle')?.value.trim();
-      const msg   = document.getElementById('announcementMsg')?.value.trim();
-      const date  = document.getElementById('announcementDate')?.value;
-      if (!title || !msg) { if (window.showToast) showToast('Please fill all fields.', 'warning'); return; }
+  /* ── Fetch & Render Announcements from JSON ── */
+  function loadAnnouncements() {
+    fetch("assets/data/announcements.json")
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        announcementsList = Array.isArray(data) ? data : [];
+        renderAnnouncements();
+      })
+      .catch(function () {
+        if (listEl) {
+          listEl.innerHTML =
+            '<div class="empty-state"><i class="fa-solid fa-triangle-exclamation"></i><h4>Unable to load announcements.json</h4><p>Please serve the site over HTTP (e.g., Live Server or <code>python -m http.server</code>) to load JSON data.</p></div>';
+        }
+      });
+  }
 
-      const card = buildAnnouncementCard(title, msg, date || new Date().toLocaleDateString('en-IN'));
-      const list = document.getElementById('announcementList');
-      if (list) list.prepend(card);
+  function renderAnnouncements() {
+    if (!listEl) return;
+    listEl.innerHTML = announcementsList
+      .map(function (a) {
+        return (
+          '<div class="announcement-card" data-ann-id="' + window.escHtml(a.id) + '">' +
+          '<div class="announcement-card-header">' +
+          '<h4 class="announcement-card-title">' + window.escHtml(a.title) + "</h4>" +
+          '<span class="announcement-card-date"><i class="fa-regular fa-calendar"></i> ' + window.escHtml(a.date) + "</span>" +
+          "</div>" +
+          '<p class="announcement-card-msg">' + window.escHtml(a.message) + "</p>" +
+          '<div class="announcement-card-footer">' +
+          '<span class="badge ' + (badgeMap[a.priority] || "badge-info") + '">' + window.escHtml(a.priority) + "</span>" +
+          '<div style="display: flex; gap: var(--space-sm)">' +
+          '<button class="btn btn-sm btn-ghost" onclick="editAnnouncement(\'' + window.escHtml(a.id) + '\')"><i class="fa-solid fa-pen"></i> Edit</button>' +
+          '<button class="btn btn-sm btn-ghost" onclick="deleteAnnouncement(\'' + window.escHtml(a.id) + '\')"><i class="fa-solid fa-trash"></i> Delete</button>' +
+          "</div></div></div>"
+        );
+      })
+      .join("");
 
-      publishForm.reset();
-      if (window.showToast) showToast('Announcement published!', 'success');
+    updateCount();
+  }
+
+  function updateCount() {
+    const countEl = document.getElementById("annCount");
+    const total = announcementsList.length;
+    if (countEl) {
+      countEl.textContent = total + (total === 1 ? " announcement" : " announcements");
+    }
+  }
+
+  function formatDisplayDate(rawDate) {
+    const dateObj = rawDate ? new Date(rawDate + "T00:00:00") : new Date();
+    if (isNaN(dateObj.getTime())) {
+      return new Date().toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      });
+    }
+    return dateObj.toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
     });
   }
 
-  function buildAnnouncementCard(title, msg, date) {
-    const div = document.createElement('div');
-    const id  = 'ann-' + Date.now();
-    div.setAttribute('data-ann-id', id);
-    div.className = 'announcement-card';
-    div.innerHTML =
-      '<div class="announcement-card-header">' +
-        '<h4 class="announcement-card-title">' + escHtml(title) + '</h4>' +
-        '<span class="announcement-card-date"><i class="fa-regular fa-calendar"></i> ' + escHtml(date) + '</span>' +
-      '</div>' +
-      '<p class="announcement-card-msg">' + escHtml(msg) + '</p>' +
-      '<div class="announcement-card-footer">' +
-        '<button class="btn btn-sm btn-ghost" onclick="deleteAnnouncement(\'' + id + '\')"><i class="fa-solid fa-trash"></i> Delete</button>' +
-      '</div>';
-    return div;
+  /* ── Publish Form ── */
+  const publishForm = document.getElementById("publishForm");
+  if (publishForm) {
+    publishForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const title = document.getElementById("announcementTitle")?.value.trim();
+      const msg = document.getElementById("announcementMsg")?.value.trim();
+      const rawDate = document.getElementById("announcementDate")?.value;
+      const priority = document.getElementById("announcementPriority")?.value || "Normal";
+
+      if (!title || !msg) {
+        if (window.showToast) showToast("Please fill in all required fields.", "warning");
+        return;
+      }
+
+      announcementsList.unshift({
+        id: "ann-" + Date.now(),
+        title: title,
+        date: formatDisplayDate(rawDate),
+        priority: priority,
+        message: msg,
+      });
+
+      renderAnnouncements();
+      publishForm.reset();
+      if (window.showToast) showToast("Announcement published.", "success");
+    });
   }
 
-  function escHtml(str) {
-    const div = document.createElement('div');
-    div.appendChild(document.createTextNode(str));
-    return div.innerHTML;
-  }
+  /* ── Edit Announcement ── */
+  window.editAnnouncement = function (id) {
+    const a = announcementsList.find(function (item) {
+      return item.id === id;
+    });
+    if (!a) return;
+    editingAnnId = id;
 
-  window.deleteAnnouncement = function (id) {
-    const card = document.querySelector('[data-ann-id="' + id + '"]');
-    if (card) { card.style.animation = 'fadeOut 0.3s ease forwards'; setTimeout(function () { card.remove(); }, 300); }
-    if (window.showToast) showToast('Announcement deleted.', 'success');
+    const titleInput = document.getElementById("editAnnTitle");
+    const msgInput = document.getElementById("editAnnMsg");
+    if (titleInput) titleInput.value = a.title;
+    if (msgInput) msgInput.value = a.message;
+
+    openModal("editAnnModal");
   };
+
+  window.saveAnnouncementEdit = function () {
+    const a = announcementsList.find(function (item) {
+      return item.id === editingAnnId;
+    });
+    if (!a) return;
+
+    const title = document.getElementById("editAnnTitle")?.value.trim();
+    const msg = document.getElementById("editAnnMsg")?.value.trim();
+    if (!title || !msg) {
+      if (window.showToast) showToast("Title and message cannot be empty.", "warning");
+      return;
+    }
+
+    a.title = title;
+    a.message = msg;
+    renderAnnouncements();
+    closeModal("editAnnModal");
+    if (window.showToast) showToast("Announcement updated.", "success");
+  };
+
+  /* ── Delete Announcement ── */
+  window.deleteAnnouncement = function (id) {
+    announcementsList = announcementsList.filter(function (a) {
+      return a.id !== id;
+    });
+    renderAnnouncements();
+    if (window.showToast) showToast("Announcement deleted.", "success");
+  };
+
+  loadAnnouncements();
 })();

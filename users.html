@@ -8,6 +8,7 @@
       content="Manage Users — Conference Management System"
     />
     <title>Manage Users | ConferenceAdmin</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
@@ -69,7 +70,7 @@
               <div class="sidebar-user-name">Admin User</div>
               <div class="sidebar-user-role">Administrator</div>
             </div>
-            <a href="login.html" class="sidebar-logout-btn"
+            <a href="login.html" class="sidebar-logout-btn" title="Logout" aria-label="Logout"
               ><i class="fa-solid fa-right-from-bracket"></i
             ></a>
           </div>
@@ -79,7 +80,7 @@
       <div class="main">
         <header class="top-header">
           <div class="header-left">
-            <button class="hamburger-btn" id="hamburgerBtn">
+            <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle sidebar">
               <span></span><span></span><span></span>
             </button>
             <span class="header-title">Manage Users</span>
@@ -91,9 +92,9 @@
           <div class="header-right">
             <div class="header-search">
               <i class="fa-solid fa-magnifying-glass"></i
-              ><input type="search" placeholder="Search..." />
+              ><input type="search" placeholder="Search..." aria-label="Search" />
             </div>
-            <button class="header-action-btn">
+            <button class="header-action-btn" title="Notifications" aria-label="Notifications">
               <i class="fa-solid fa-bell"></i><span class="badge-dot"></span>
             </button>
             <div class="header-profile">
@@ -120,28 +121,28 @@
           <!-- Stats Pills -->
           <div class="users-stats-row">
             <div class="users-stat-pill">
-              <strong>1,248</strong><span>Total Users</span>
+              <strong id="statTotalUsers">0</strong><span>Total Users</span>
             </div>
             <div class="users-stat-pill">
               <i
                 class="fa-solid fa-circle"
                 style="color: var(--color-success); font-size: 8px"
               ></i
-              ><strong>892</strong><span>Active</span>
+              ><strong id="statActiveUsers">0</strong><span>Active</span>
             </div>
             <div class="users-stat-pill">
               <i
                 class="fa-solid fa-circle"
                 style="color: var(--color-warning); font-size: 8px"
               ></i
-              ><strong>245</strong><span>Reviewers</span>
+              ><strong id="statReviewers">0</strong><span>Reviewers</span>
             </div>
             <div class="users-stat-pill">
               <i
                 class="fa-solid fa-circle"
                 style="color: var(--color-danger); font-size: 8px"
               ></i
-              ><strong>111</strong><span>Admins</span>
+              ><strong id="statAdmins">0</strong><span>Admins</span>
             </div>
           </div>
 
@@ -193,251 +194,21 @@
                     <th>Actions</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr class="user-row" data-user-id="u1">
-                    <td>1</td>
-                    <td>
-                      <div class="user-cell">
-                        <div class="user-cell-avatar">PS</div>
-                        <div>
-                          <div class="user-cell-name">Dr. Priya Sharma</div>
-                        </div>
-                      </div>
-                    </td>
-                    <td>priya.sharma@email.com</td>
-                    <td>
-                      <span class="badge badge-primary user-role">Admin</span>
-                    </td>
-                    <td>Jan 15, 2025</td>
-                    <td><span class="badge badge-success">Active</span></td>
-                    <td>
-                      <div class="table-actions">
-                        <button
-                          class="btn btn-sm btn-outline"
-                          onclick="openModal('viewUserModal')"
-                          title="View"
-                        >
-                          <i class="fa-solid fa-eye"></i>
-                        </button>
-                        <button
-                          class="btn btn-sm btn-danger"
-                          onclick="confirmDelete('u1')"
-                          title="Delete"
-                        >
-                          <i class="fa-solid fa-trash"></i>
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr class="user-row" data-user-id="u2">
-                    <td>2</td>
-                    <td>
-                      <div class="user-cell">
-                        <div
-                          class="user-cell-avatar"
-                          style="
-                            background: linear-gradient(
-                              135deg,
-                              #22c55e,
-                              #16a34a
-                            );
-                          "
-                        >
-                          RK
-                        </div>
-                        <div><div class="user-cell-name">Rahul Kumar</div></div>
-                      </div>
-                    </td>
-                    <td>rahul.k@university.edu</td>
-                    <td>
-                      <span class="badge badge-warning user-role"
-                        >Reviewer</span
-                      >
-                    </td>
-                    <td>Feb 3, 2025</td>
-                    <td><span class="badge badge-success">Active</span></td>
-                    <td>
-                      <div class="table-actions">
-                        <button
-                          class="btn btn-sm btn-outline"
-                          onclick="openModal('viewUserModal')"
-                          title="View"
-                        >
-                          <i class="fa-solid fa-eye"></i>
-                        </button>
-                        <button
-                          class="btn btn-sm btn-danger"
-                          onclick="confirmDelete('u2')"
-                          title="Delete"
-                        >
-                          <i class="fa-solid fa-trash"></i>
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr class="user-row" data-user-id="u3">
-                    <td>3</td>
-                    <td>
-                      <div class="user-cell">
-                        <div
-                          class="user-cell-avatar"
-                          style="
-                            background: linear-gradient(
-                              135deg,
-                              #f59e0b,
-                              #d97706
-                            );
-                          "
-                        >
-                          AM
-                        </div>
-                        <div>
-                          <div class="user-cell-name">Anjali Menon</div>
-                        </div>
-                      </div>
-                    </td>
-                    <td>anjali.m@research.org</td>
-                    <td>
-                      <span class="badge badge-info user-role">User</span>
-                    </td>
-                    <td>Mar 12, 2025</td>
-                    <td><span class="badge badge-muted">Inactive</span></td>
-                    <td>
-                      <div class="table-actions">
-                        <button
-                          class="btn btn-sm btn-outline"
-                          onclick="openModal('viewUserModal')"
-                          title="View"
-                        >
-                          <i class="fa-solid fa-eye"></i>
-                        </button>
-                        <button
-                          class="btn btn-sm btn-danger"
-                          onclick="confirmDelete('u3')"
-                          title="Delete"
-                        >
-                          <i class="fa-solid fa-trash"></i>
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr class="user-row" data-user-id="u4">
-                    <td>4</td>
-                    <td>
-                      <div class="user-cell">
-                        <div
-                          class="user-cell-avatar"
-                          style="
-                            background: linear-gradient(
-                              135deg,
-                              #ef4444,
-                              #dc2626
-                            );
-                          "
-                        >
-                          VS
-                        </div>
-                        <div>
-                          <div class="user-cell-name">Vikram Singh</div>
-                        </div>
-                      </div>
-                    </td>
-                    <td>v.singh@tech.in</td>
-                    <td>
-                      <span class="badge badge-warning user-role"
-                        >Reviewer</span
-                      >
-                    </td>
-                    <td>Apr 1, 2025</td>
-                    <td><span class="badge badge-success">Active</span></td>
-                    <td>
-                      <div class="table-actions">
-                        <button
-                          class="btn btn-sm btn-outline"
-                          onclick="openModal('viewUserModal')"
-                          title="View"
-                        >
-                          <i class="fa-solid fa-eye"></i>
-                        </button>
-                        <button
-                          class="btn btn-sm btn-danger"
-                          onclick="confirmDelete('u4')"
-                          title="Delete"
-                        >
-                          <i class="fa-solid fa-trash"></i>
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr class="user-row" data-user-id="u5">
-                    <td>5</td>
-                    <td>
-                      <div class="user-cell">
-                        <div
-                          class="user-cell-avatar"
-                          style="
-                            background: linear-gradient(
-                              135deg,
-                              #8b5cf6,
-                              #7c3aed
-                            );
-                          "
-                        >
-                          NP
-                        </div>
-                        <div><div class="user-cell-name">Nisha Patel</div></div>
-                      </div>
-                    </td>
-                    <td>nisha.p@conf.in</td>
-                    <td>
-                      <span class="badge badge-info user-role">User</span>
-                    </td>
-                    <td>Apr 20, 2025</td>
-                    <td><span class="badge badge-success">Active</span></td>
-                    <td>
-                      <div class="table-actions">
-                        <button
-                          class="btn btn-sm btn-outline"
-                          onclick="openModal('viewUserModal')"
-                          title="View"
-                        >
-                          <i class="fa-solid fa-eye"></i>
-                        </button>
-                        <button
-                          class="btn btn-sm btn-danger"
-                          onclick="confirmDelete('u5')"
-                          title="Delete"
-                        >
-                          <i class="fa-solid fa-trash"></i>
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                </tbody>
+                <tbody id="usersTableBody"></tbody>
               </table>
             </div>
 
             <div class="table-pagination">
-              <span class="table-pagination-info"
-                >Showing 1-5 of 1,248 users</span
+              <span class="table-pagination-info" id="usersPaginationInfo"
+                >Loading users...</span
               >
-              <div class="table-pagination-btns">
-                <button class="page-btn" disabled>
-                  <i class="fa-solid fa-chevron-left"></i>
-                </button>
-                <button class="page-btn active">1</button>
-                <button class="page-btn">2</button>
-                <button class="page-btn">3</button>
-                <button class="page-btn">
-                  <i class="fa-solid fa-chevron-right"></i>
-                </button>
-              </div>
+              <div class="table-pagination-btns" id="usersPaginationBtns"></div>
             </div>
           </div>
         </section>
 
         <footer class="admin-footer">
-          <p>&copy; 2025 AdminPanel. All rights reserved.</p>
+          <p>&copy; 2026 <a href="dashboard.html">ConferenceAdmin</a>. All rights reserved.</p>
           <p>Conference Management System</p>
         </footer>
       </div>
@@ -456,22 +227,24 @@
           <form id="addUserForm">
             <div class="form-row cols-2">
               <div class="form-group">
-                <label class="form-label"
+                <label class="form-label" for="newUserName"
                   >Full Name <span class="required">*</span></label
                 >
                 <input
                   class="form-control"
+                  id="newUserName"
                   type="text"
                   placeholder="Enter full name"
                   required
                 />
               </div>
               <div class="form-group">
-                <label class="form-label"
+                <label class="form-label" for="newUserEmail"
                   >Email <span class="required">*</span></label
                 >
                 <input
                   class="form-control"
+                  id="newUserEmail"
                   type="email"
                   placeholder="user@email.com"
                   required
@@ -480,22 +253,23 @@
             </div>
             <div class="form-row cols-2">
               <div class="form-group">
-                <label class="form-label"
+                <label class="form-label" for="newUserRole"
                   >Role <span class="required">*</span></label
                 >
-                <select class="form-control" required>
+                <select class="form-control" id="newUserRole" required>
                   <option value="">Select Role</option>
-                  <option>Admin</option>
-                  <option>Reviewer</option>
-                  <option>User</option>
+                  <option value="Admin">Admin</option>
+                  <option value="Reviewer">Reviewer</option>
+                  <option value="User">User</option>
                 </select>
               </div>
               <div class="form-group">
-                <label class="form-label"
+                <label class="form-label" for="newUserPassword"
                   >Password <span class="required">*</span></label
                 >
                 <input
                   class="form-control"
+                  id="newUserPassword"
                   type="password"
                   placeholder="Set password"
                   required
@@ -506,10 +280,10 @@
           </form>
         </div>
         <div class="modal-footer">
-          <button class="btn btn-ghost" onclick="closeModal('addUserModal')">
+          <button type="button" class="btn btn-ghost" onclick="closeModal('addUserModal')">
             Cancel
           </button>
-          <button class="btn btn-primary">
+          <button type="submit" form="addUserForm" class="btn btn-primary">
             <i class="fa-solid fa-save"></i> Save User
           </button>
         </div>
@@ -536,30 +310,94 @@
           >
             <div
               class="header-profile-avatar"
+              id="viewUserAvatar"
               style="width: 64px; height: 64px; font-size: var(--text-xl)"
             >
               PS
             </div>
             <div>
-              <h4>Dr. Priya Sharma</h4>
-              <p class="text-muted text-sm">priya.sharma@email.com</p>
-              <span class="badge badge-primary">Admin</span>
+              <h4 id="viewUserName">Dr. Priya Sharma</h4>
+              <p class="text-muted text-sm" id="viewUserEmail">priya.sharma@email.com</p>
+              <span class="badge badge-primary" id="viewUserRole">Admin</span>
             </div>
           </div>
           <div class="form-row cols-2">
             <div>
               <p class="form-label">Joined</p>
-              <p>Jan 15, 2025</p>
+              <p id="viewUserJoined">Jan 15, 2025</p>
             </div>
             <div>
               <p class="form-label">Status</p>
-              <span class="badge badge-success">Active</span>
+              <span class="badge badge-success" id="viewUserStatus">Active</span>
             </div>
           </div>
         </div>
         <div class="modal-footer">
           <button class="btn btn-ghost" onclick="closeModal('viewUserModal')">
             Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit User Modal -->
+    <div class="modal-backdrop" id="editUserModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3><i class="fa-solid fa-user-pen"></i> Edit User</h3>
+          <button class="modal-close" onclick="closeModal('editUserModal')" aria-label="Close modal">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="form-row cols-2">
+            <div class="form-group">
+              <label class="form-label" for="editUserName"
+                >Full Name <span class="required">*</span></label
+              >
+              <input
+                class="form-control"
+                id="editUserName"
+                type="text"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="editUserEmail"
+                >Email <span class="required">*</span></label
+              >
+              <input
+                class="form-control"
+                id="editUserEmail"
+                type="email"
+                required
+              />
+            </div>
+          </div>
+          <div class="form-row cols-2">
+            <div class="form-group">
+              <label class="form-label" for="editUserRole">Role</label>
+              <select class="form-control" id="editUserRole">
+                <option value="Admin">Admin</option>
+                <option value="Reviewer">Reviewer</option>
+                <option value="User">User</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="editUserStatus">Status</label>
+              <select class="form-control" id="editUserStatus">
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" onclick="closeModal('editUserModal')">
+            Cancel
+          </button>
+          <button class="btn btn-primary" onclick="saveUserEdit()">
+            <i class="fa-solid fa-save"></i> Update User
           </button>
         </div>
       </div>
@@ -598,25 +436,7 @@
     </div>
 
     <div class="toast-container"></div>
-    <script>
-      function showToast(msg, type) {
-        const icons = {
-          success: "fa-check-circle",
-          error: "fa-circle-xmark",
-          warning: "fa-triangle-exclamation",
-        };
-        const c = document.querySelector(".toast-container");
-        const t = document.createElement("div");
-        t.className = "toast " + (type || "info");
-        t.innerHTML = `<i class="fa-solid ${icons[type] || "fa-circle-info"}"></i><span>${msg}</span>`;
-        c.appendChild(t);
-        setTimeout(() => {
-          t.style.opacity = "0";
-          setTimeout(() => t.remove(), 400);
-        }, 3000);
-      }
-      window.showToast = showToast;
-    </script>
+    <script src="assets/js/utils.js"></script>
     <script src="assets/js/sidebar.js"></script>
     <script src="assets/js/users.js"></script>
   </body>

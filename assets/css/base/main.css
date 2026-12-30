@@ -2,10 +2,6 @@
    ADMIN FRONTEND — MAIN / GLOBAL STYLES
    ============================================ */
 
-/* ── Imports ── */
-@import url('../base/variables.css');
-@import url('../base/typography.css');
-
 /* ── Reset ── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
@@ -19,7 +15,7 @@ button { cursor: pointer; border: none; background: none; }
 .admin-wrapper {
   display: flex;
   min-height: 100vh;
-  overflow: hidden;
+  overflow-x: clip;
 }
 
 /* ── Sidebar Overlay (mobile) ── */
@@ -208,12 +204,49 @@ button { cursor: pointer; border: none; background: none; }
   min-width: 240px;
 }
 .toast.success { border-color: var(--color-success); }
+.toast.success i { color: var(--color-success); }
 .toast.error   { border-color: var(--color-danger); }
+.toast.error i { color: var(--color-danger); }
 .toast.warning { border-color: var(--color-warning); }
+.toast.warning i { color: var(--color-warning); }
+.toast.info i  { color: var(--color-primary); }
+.toast.toast-leaving {
+  animation: slideOutRight 0.3s ease forwards;
+}
 
 @keyframes slideInRight {
   from { transform: translateX(100%); opacity: 0; }
   to   { transform: translateX(0);   opacity: 1; }
+}
+@keyframes slideOutRight {
+  from { transform: translateX(0); opacity: 1; }
+  to   { transform: translateX(100%); opacity: 0; }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeOut {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(0.96); }
+}
+
+.content > * {
+  animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.content > *:nth-child(1) { animation-delay: 0.02s; }
+.content > *:nth-child(2) { animation-delay: 0.07s; }
+.content > *:nth-child(3) { animation-delay: 0.12s; }
+.content > *:nth-child(4) { animation-delay: 0.17s; }
+
+/* ── Reduced Motion Support ── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* ── Scrollbar ── */

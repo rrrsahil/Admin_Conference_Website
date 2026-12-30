@@ -1,0 +1,182 @@
+[
+  {
+    "id": "s1",
+    "name": "Dr. Rajesh Iyer",
+    "organization": "IIT Bombay",
+    "orgIcon": "fa-building-columns",
+    "designation": "Professor of AI & ML",
+    "bio": "Leading researcher in artificial intelligence with 20+ years of experience and 150+ papers in deep learning and neural networks.",
+    "photo": "https://images.unsplash.com/photo-1618077360395-f3068be8e001?w=400&h=300&fit=crop&crop=faces"
+  },
+  {
+    "id": "s2",
+    "name": "Prof. Sunita Rao",
+    "organization": "IISc Bengaluru",
+    "orgIcon": "fa-building-columns",
+    "designation": "Director, Cybersecurity Lab",
+    "bio": "World-renowned expert in quantum cryptography and network security. TEDx speaker and advisor to national cyber agencies.",
+    "photo": "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&h=300&fit=crop&crop=faces"
+  },
+  {
+    "id": "s3",
+    "name": "Dr. Arjun Mehta",
+    "organization": "Google DeepMind India",
+    "orgIcon": "fa-industry",
+    "designation": "Senior Research Scientist",
+    "bio": "Pioneering researcher in reinforcement learning and robotics with 15+ patents in autonomous systems and AI safety.",
+    "photo": "https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=400&h=300&fit=crop&crop=faces"
+  },
+  {
+    "id": "s4",
+    "name": "Dr. Meera Krishnan",
+    "organization": "AIIMS New Delhi",
+    "orgIcon": "fa-hospital",
+    "designation": "Head, Medical Informatics",
+    "bio": "Innovative leader at the intersection of healthcare and technology with 10+ clinical AI tools deployed across hospitals.",
+    "photo": "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=400&h=300&fit=crop&crop=faces"
+  },
+  {
+    "id": "s5",
+    "name": "Dr. Ananya Chatterjee",
+    "organization": "ISI Kolkata",
+    "orgIcon": "fa-building-columns",
+    "designation": "Professor, Statistical Learning",
+    "bio": "Fellow of the Indian Academy of Sciences specializing in high-dimensional statistics and algorithmic fairness.",
+    "photo": "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=300&fit=crop&crop=faces"
+  },
+  {
+    "id": "s6",
+    "name": "Prof. Karthik Subramanian",
+    "organization": "IIT Madras",
+    "orgIcon": "fa-building-columns",
+    "designation": "Chair, Edge AI & IoT Systems",
+    "bio": "Leads national smart-city sensor and RISC-V edge accelerator initiatives with over 90 IEEE/ACM publications.",
+    "photo": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=300&fit=crop&crop=faces"
+  },
+  {
+    "id": "s7",
+    "name": "Dr. Nandini Sengupta",
+    "organization": "Microsoft Research India",
+    "orgIcon": "fa-industry",
+    "designation": "Principal Researcher, Societal AI",
+    "bio": "Leads multilingual Indic NLP and inclusive voice technology research deployed across rural education platforms.",
+    "photo": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=300&fit=crop&crop=faces"
+  },
+  {
+    "id": "s8",
+    "name": "Prof. Vivek Kulkarni",
+    "organization": "IIT Kanpur",
+    "orgIcon": "fa-building-columns",
+    "designation": "Dean, Computing & Quantum Systems",
+    "bio": "Architect of high-performance sovereign cloud clusters and sustainable computing benchmarks.",
+    "photo": "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=300&fit=crop&crop=faces"
+  },
+  {
+    "id": "s9",
+    "name": "Dr. Kavita Deshmukh",
+    "organization": "TIFR Mumbai",
+    "orgIcon": "fa-building-columns",
+    "designation": "Associate Professor, Quantum Info",
+    "bio": "Specializes in lattice-based post-quantum protocols and fault-tolerant quantum error correction codes.",
+    "photo": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&h=300&fit=crop&crop=faces"
+  },
+  {
+    "id": "s10",
+    "name": "Prof. Arvind Deshmukh",
+    "organization": "NIT Surathkal",
+    "orgIcon": "fa-building-columns",
+    "designation": "Head, Smart Mobility Lab",
+    "bio": "Researcher in graph neural networks, intelligent transport systems, and V2X edge telemetry.",
+    "photo": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=300&fit=crop&crop=faces"
+  },
+  {
+    "id": "s11",
+    "name": "Dr. Priya Sharma",
+    "organization": "IIT Bombay",
+    "orgIcon": "fa-building-columns",
+    "designation": "Principal Investigator, Vision Lab",
+    "bio": "Focuses on low-light computer vision, vision transformers, and autonomous perception systems.",
+    "photo": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=400&h=300&fit=crop&crop=faces"
+  },
+  {
+    "id": "s12",
+    "name": "Dr. Siddharth Verma",
+    "organization": "IIT Kanpur",
+    "orgIcon": "fa-building-columns",
+    "designation": "Associate Professor, Green Systems",
+    "bio": "Works on carbon-aware GPU cluster scheduling and energy-proportional data center architectures.",
+    "photo": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=300&fit=crop&crop=faces"
+  },
+  {
+    "id": "s13",
+    "name": "Dr. Aditya Joshi",
+    "organization": "IIT Bombay",
+    "orgIcon": "fa-building-columns",
+    "designation": "Assistant Professor, Indic Speech",
+    "bio": "Leads open-source automatic speech recognition initiatives across 22 scheduled Indian languages.",
+    "photo": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&h=300&fit=crop&crop=faces"
+  },
+  {
+    "id": "s14",
+    "name": "Prof. Deepa Narayanan",
+    "organization": "IIIT Hyderabad",
+    "orgIcon": "fa-building-columns",
+    "designation": "Director, Language Technologies",
+    "bio": "Pioneer in neural machine translation, cross-lingual retrieval, and Indian legal NLP.",
+    "photo": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=300&fit=crop&crop=faces"
+  },
+  {
+    "id": "s15",
+    "name": "Dr. Pranav Bose",
+    "organization": "TCS Research Pune",
+    "orgIcon": "fa-industry",
+    "designation": "Chief Scientist, Digital Twins",
+    "bio": "Builds physics-informed neural surrogates for manufacturing and national power-grid resilience.",
+    "photo": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&h=300&fit=crop&crop=faces"
+  },
+  {
+    "id": "s16",
+    "name": "Dr. Shalini Menon",
+    "organization": "IIT Palakkad",
+    "orgIcon": "fa-building-columns",
+    "designation": "Associate Professor, AgriTech AI",
+    "bio": "Applies satellite multispectral sensing and spatio-temporal deep learning to monsoon crop forecasting.",
+    "photo": "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=400&h=300&fit=crop&crop=faces"
+  },
+  {
+    "id": "s17",
+    "name": "Prof. Raghavendra Bhat",
+    "organization": "IISc Bengaluru",
+    "orgIcon": "fa-building-columns",
+    "designation": "Chair, Embedded Hardware",
+    "bio": "Leads silicon tape-out programs for ultra-low-power biomedical and wearable inference chips.",
+    "photo": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=400&h=300&fit=crop&crop=faces"
+  },
+  {
+    "id": "s18",
+    "name": "Dr. Ritu Agarwal",
+    "organization": "NASSCOM AI Center",
+    "orgIcon": "fa-industry",
+    "designation": "VP, Responsible AI Standards",
+    "bio": "Advises industry and public digital infrastructure teams on AI governance, red-teaming, and safety.",
+    "photo": "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=400&h=300&fit=crop&crop=faces"
+  },
+  {
+    "id": "s19",
+    "name": "Dr. Harish Chandra",
+    "organization": "ISRO SAC Ahmedabad",
+    "orgIcon": "fa-industry",
+    "designation": "Lead Scientist, Earth Observation",
+    "bio": "Leads onboard AI compression pipelines for high-resolution hyperspectral earth observation satellites.",
+    "photo": "https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?w=400&h=300&fit=crop&crop=faces"
+  },
+  {
+    "id": "s20",
+    "name": "Prof. Lakshmi Venkatesh",
+    "organization": "Anna University",
+    "orgIcon": "fa-building-columns",
+    "designation": "Professor, Cloud & Blockchain",
+    "bio": "Specializes in verifiable supply-chain ledgers, zero-knowledge proofs, and civic data exchanges.",
+    "photo": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400&h=300&fit=crop&crop=faces"
+  }
+]

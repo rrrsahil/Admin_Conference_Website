@@ -73,10 +73,8 @@
 }
 
 /* ── Content Layout with sidebar ── */
-@media (min-width: 1024px) {
-  .dashboard-grid {
-    display: grid;
-    grid-template-columns: 1fr 340px;
-    gap: var(--space-lg);
-  }
+.dashboard-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
 }

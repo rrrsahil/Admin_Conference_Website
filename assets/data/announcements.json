@@ -1,0 +1,142 @@
+[
+  {
+    "id": "ann1",
+    "title": "Registration Deadline Extended",
+    "date": "May 15, 2026",
+    "priority": "Important",
+    "message": "Registration deadline for ICAT 2026 (Bengaluru) has been extended to May 31, 2026 with early bird pricing."
+  },
+  {
+    "id": "ann2",
+    "title": "Camera-Ready Submission Guidelines Released",
+    "date": "Apr 24, 2026",
+    "priority": "Urgent",
+    "message": "Authors of accepted papers must upload their final IEEE/ACM formatted camera-ready PDF before May 20, 2026."
+  },
+  {
+    "id": "ann3",
+    "title": "Paper Submission Results Available",
+    "date": "Apr 20, 2026",
+    "priority": "Normal",
+    "message": "Authors will receive notification of acceptance or revision by May 10, 2026 via their registered email."
+  },
+  {
+    "id": "ann4",
+    "title": "Workshop Schedule & Venue Hall Allocation",
+    "date": "Apr 18, 2026",
+    "priority": "Normal",
+    "message": "Pre-conference hands-on workshops on Generative AI and Post-Quantum Security will be hosted in Convention Halls A and B."
+  },
+  {
+    "id": "ann5",
+    "title": "Keynote Speaker Lineup Announced",
+    "date": "Apr 10, 2026",
+    "priority": "Normal",
+    "message": "Distinguished keynote speakers from IITs, IISc Bengaluru, ISI Kolkata, AIIMS, and Google DeepMind India are confirmed."
+  },
+  {
+    "id": "ann6",
+    "title": "Student Travel Grant Applications Open",
+    "date": "Apr 04, 2026",
+    "priority": "Important",
+    "message": "PhD and postgraduate authors from Indian universities can apply for partial travel grants until May 05, 2026."
+  },
+  {
+    "id": "ann7",
+    "title": "Poster Session Dimensions & Printing Desk",
+    "date": "Apr 02, 2026",
+    "priority": "Normal",
+    "message": "All accepted poster presenters should prepare A0 portrait posters. On-campus printing will be available at IISc."
+  },
+  {
+    "id": "ann8",
+    "title": "Doctoral Consortium Call for Abstracts",
+    "date": "Mar 29, 2026",
+    "priority": "Important",
+    "message": "Senior PhD candidates are invited to submit 2-page research summaries for one-on-one mentorship."
+  },
+  {
+    "id": "ann9",
+    "title": "Visa & Domestic Travel Advisory",
+    "date": "Mar 25, 2026",
+    "priority": "Normal",
+    "message": "Official invitation letters for international attendees are now downloadable from the registration portal."
+  },
+  {
+    "id": "ann10",
+    "title": "Industry Exhibition Booths Sold Out",
+    "date": "Mar 21, 2026",
+    "priority": "Normal",
+    "message": "All 24 industry research demo booths in the main atrium have been reserved by partner labs."
+  },
+  {
+    "id": "ann11",
+    "title": "Best Paper Award Criteria Published",
+    "date": "Mar 18, 2026",
+    "priority": "Normal",
+    "message": "Top-scored papers across AI/ML, Security, and Healthcare tracks will be shortlisted for Best Paper Awards."
+  },
+  {
+    "id": "ann12",
+    "title": "Reviewer Bidding Window Closing Soon",
+    "date": "Mar 14, 2026",
+    "priority": "Urgent",
+    "message": "Program Committee members must finalize paper bids and conflict-of-interest declarations by Friday 11:59 PM IST."
+  },
+  {
+    "id": "ann13",
+    "title": "Tutorial Proposals Accepted",
+    "date": "Mar 10, 2026",
+    "priority": "Normal",
+    "message": "Four full-day tutorials on RISC-V AI, Federated Learning, Indic ASR, and Zero-Trust Networks are scheduled."
+  },
+  {
+    "id": "ann14",
+    "title": "Hotel Partner Discount Codes Live",
+    "date": "Mar 06, 2026",
+    "priority": "Normal",
+    "message": "Special conference rates are available at partner hotels near Malleswaram and Yeshwanthpur."
+  },
+  {
+    "id": "ann15",
+    "title": "Artifact Evaluation Track Introduced",
+    "date": "Mar 02, 2026",
+    "priority": "Important",
+    "message": "Authors are encouraged to submit reproducible code and dataset artifacts for the Reproducibility Badge."
+  },
+  {
+    "id": "ann16",
+    "title": "Volunteer & Session Chair Sign-Ups",
+    "date": "Feb 26, 2026",
+    "priority": "Normal",
+    "message": "Postgraduate students can apply to join the local organizing volunteer team with complimentary registration."
+  },
+  {
+    "id": "ann17",
+    "title": "Plagiarism & AI-Disclosure Policy Update",
+    "date": "Feb 20, 2026",
+    "priority": "Important",
+    "message": "All submissions must adhere to the updated IEEE/ACM authorship and generative-tool disclosure guidelines."
+  },
+  {
+    "id": "ann18",
+    "title": "Cultural Evening & Conference Banquet",
+    "date": "Feb 15, 2026",
+    "priority": "Normal",
+    "message": "Join us on Day 2 evening for a classical music recital and networking banquet at the J.N. Tata Auditorium lawn."
+  },
+  {
+    "id": "ann19",
+    "title": "Live Streaming Access for Virtual Attendees",
+    "date": "Feb 10, 2026",
+    "priority": "Normal",
+    "message": "Keynotes and main-track paper sessions will be streamed in HD with interactive Q&A moderation."
+  },
+  {
+    "id": "ann20",
+    "title": "ICAT 2026 Submission Portal Opened",
+    "date": "Feb 01, 2026",
+    "priority": "Normal",
+    "message": "The online submission portal is officially open for full papers, short papers, and industry demo tracks."
+  }
+]

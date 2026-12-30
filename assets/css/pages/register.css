@@ -4,6 +4,27 @@
 
 /* Re-uses auth-page, auth-form-panel, auth-form-card from login.css */
 
+/* ── Compact No-Scroll Register Card Layout ── */
+.auth-form-card--register {
+  max-width: 540px;
+  padding: var(--space-lg) var(--space-xl);
+}
+.auth-form-card--register .auth-mobile-header {
+  margin-bottom: var(--space-md);
+}
+.auth-form-card--register .auth-form-subtitle {
+  margin-bottom: var(--space-md);
+}
+.auth-form-card--register .form-group {
+  margin-bottom: 12px;
+}
+.auth-form-card--register .password-strength {
+  margin-top: 6px;
+}
+.auth-form-card--register .auth-form-footer {
+  margin-top: var(--space-sm);
+}
+
 .register-steps {
   display: flex;
   align-items: center;

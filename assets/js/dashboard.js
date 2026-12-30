@@ -1,63 +1,81 @@
 /* jshint esversion: 6 */
 /**
- * dashboard.js — Live clock, stat counters, chart placeholder
+ * dashboard.js — Live clock, welcome date, and stat counter animations
  */
 
 (function () {
-  'use strict';
+  "use strict";
 
-  /* ── Live Date/Time ── */
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  /* ── Live Date & Time ── */
   function updateClock() {
-    const el = document.getElementById('liveClock');
-    if (!el) return;
+    const clockEl = document.getElementById("liveClock");
+    const todayEl = document.getElementById("todayDate");
     const now = new Date();
-    el.textContent = now.toLocaleString('en-IN', {
-      weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
-      hour: '2-digit', minute: '2-digit'
-    });
+    if (clockEl) {
+      clockEl.textContent = now.toLocaleString("en-US", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+    }
+    if (todayEl) {
+      todayEl.textContent = now.toLocaleDateString("en-US", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      });
+    }
   }
   updateClock();
   setInterval(updateClock, 60000);
 
   /* ── Counter Animation ── */
   function animateCounter(el) {
-    const target = parseInt(el.getAttribute('data-target') || el.textContent, 10);
+    const target = parseInt(el.getAttribute("data-target") || el.textContent, 10);
     if (isNaN(target)) return;
-    const duration = 1200;
-    const step     = target / (duration / 16);
-    let current    = 0;
-    const timer    = setInterval(function () {
-      current += step;
-      if (current >= target) { current = target; clearInterval(timer); }
-      el.textContent = Math.round(current).toLocaleString();
-    }, 16);
+    if (prefersReducedMotion) {
+      el.textContent = target.toLocaleString();
+      return;
+    }
+    const duration = 900;
+    const startTime = performance.now();
+
+    function frame(now) {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(target * eased).toLocaleString();
+      if (progress < 1) {
+        requestAnimationFrame(frame);
+      }
+    }
+    requestAnimationFrame(frame);
   }
 
-  const observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        animateCounter(entry.target);
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.5 });
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            animateCounter(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
 
-  document.querySelectorAll('.stat-card-value[data-target]').forEach(function (el) {
-    observer.observe(el);
-  });
-
-  /* ── Modal Handlers ── */
-  window.openModal  = function (id) {
-    const m = document.getElementById(id);
-    if (m) m.classList.add('active');
-  };
-  window.closeModal = function (id) {
-    const m = document.getElementById(id);
-    if (m) m.classList.remove('active');
-  };
-  document.querySelectorAll('.modal-backdrop').forEach(function (backdrop) {
-    backdrop.addEventListener('click', function (e) {
-      if (e.target === backdrop) backdrop.classList.remove('active');
-    });
-  });
+    document
+      .querySelectorAll(".stat-card-value[data-target]")
+      .forEach(function (el) {
+        observer.observe(el);
+      });
+  }
 })();

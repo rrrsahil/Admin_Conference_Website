@@ -8,6 +8,7 @@
       content="Announcements — Conference Management System"
     />
     <title>Announcements | ConferenceAdmin</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
@@ -69,7 +70,7 @@
               <div class="sidebar-user-name">Admin User</div>
               <div class="sidebar-user-role">Administrator</div>
             </div>
-            <a href="login.html" class="sidebar-logout-btn"
+            <a href="login.html" class="sidebar-logout-btn" title="Logout" aria-label="Logout"
               ><i class="fa-solid fa-right-from-bracket"></i
             ></a>
           </div>
@@ -79,7 +80,7 @@
       <div class="main">
         <header class="top-header">
           <div class="header-left">
-            <button class="hamburger-btn" id="hamburgerBtn">
+            <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle sidebar">
               <span></span><span></span><span></span>
             </button>
             <span class="header-title">Announcements</span>
@@ -91,9 +92,9 @@
           <div class="header-right">
             <div class="header-search">
               <i class="fa-solid fa-magnifying-glass"></i
-              ><input type="search" placeholder="Search..." />
+              ><input type="search" placeholder="Search..." aria-label="Search" />
             </div>
-            <button class="header-action-btn">
+            <button class="header-action-btn" title="Notifications" aria-label="Notifications">
               <i class="fa-solid fa-bell"></i><span class="badge-dot"></span>
             </button>
             <div class="header-profile">
@@ -107,7 +108,7 @@
         </header>
 
         <section class="content">
-          <div class="page-header">
+          <div class="page-header" style="margin-bottom: var(--space-md)">
             <h2>Announcements</h2>
             <p>
               Create and manage conference announcements for all participants
@@ -144,28 +145,30 @@
                     <textarea
                       class="form-control"
                       id="announcementMsg"
-                      rows="5"
+                      rows="6"
                       placeholder="Write your announcement message here..."
                       required
                     ></textarea>
                   </div>
-                  <div class="form-group">
-                    <label class="form-label" for="announcementDate"
-                      >Date</label
-                    >
-                    <input
-                      class="form-control"
-                      type="date"
-                      id="announcementDate"
-                    />
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label">Priority</label>
-                    <select class="form-control">
-                      <option>Normal</option>
-                      <option>Important</option>
-                      <option>Urgent</option>
-                    </select>
+                  <div class="form-row cols-2">
+                    <div class="form-group">
+                      <label class="form-label" for="announcementDate"
+                        >Date</label
+                      >
+                      <input
+                        class="form-control"
+                        type="date"
+                        id="announcementDate"
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="announcementPriority">Priority</label>
+                      <select class="form-control" id="announcementPriority">
+                        <option value="Normal">Normal</option>
+                        <option value="Important">Important</option>
+                        <option value="Urgent">Urgent</option>
+                      </select>
+                    </div>
                   </div>
                   <button type="submit" class="btn btn-primary btn-block">
                     <i class="fa-solid fa-paper-plane"></i> Publish Announcement
@@ -175,7 +178,7 @@
             </div>
 
             <!-- Announcements List -->
-            <div>
+            <div class="announcements-list-panel">
               <div
                 style="
                   display: flex;
@@ -193,118 +196,17 @@
                   Published Announcements
                 </h3>
                 <span class="badge badge-primary" id="annCount"
-                  >3 announcements</span
+                  >Loading...</span
                 >
               </div>
 
-              <div id="announcementList">
-                <div class="announcement-card" data-ann-id="ann1">
-                  <div class="announcement-card-header">
-                    <h4 class="announcement-card-title">
-                      Registration Deadline Extended
-                    </h4>
-                    <span class="announcement-card-date"
-                      ><i class="fa-regular fa-calendar"></i> May 15, 2025</span
-                    >
-                  </div>
-                  <p class="announcement-card-msg">
-                    We are pleased to announce that the registration deadline
-                    for the International Conference on AI &amp; Technology 2025
-                    has been extended to May 31, 2025. Take advantage of the
-                    early bird pricing!
-                  </p>
-                  <div class="announcement-card-footer">
-                    <span class="badge badge-warning">Important</span>
-                    <div style="display: flex; gap: var(--space-sm)">
-                      <button
-                        class="btn btn-sm btn-ghost"
-                        onclick="openModal('editAnnModal')"
-                      >
-                        <i class="fa-solid fa-pen"></i> Edit
-                      </button>
-                      <button
-                        class="btn btn-sm btn-ghost"
-                        onclick="deleteAnnouncement('ann1')"
-                      >
-                        <i class="fa-solid fa-trash"></i> Delete
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="announcement-card" data-ann-id="ann2">
-                  <div class="announcement-card-header">
-                    <h4 class="announcement-card-title">
-                      Paper Submission Results Available
-                    </h4>
-                    <span class="announcement-card-date"
-                      ><i class="fa-regular fa-calendar"></i> Apr 28, 2025</span
-                    >
-                  </div>
-                  <p class="announcement-card-msg">
-                    Authors who submitted papers for review will receive
-                    notification of acceptance or rejection by May 10, 2025.
-                    Please check your registered email for updates.
-                  </p>
-                  <div class="announcement-card-footer">
-                    <span class="badge badge-info">Normal</span>
-                    <div style="display: flex; gap: var(--space-sm)">
-                      <button
-                        class="btn btn-sm btn-ghost"
-                        onclick="openModal('editAnnModal')"
-                      >
-                        <i class="fa-solid fa-pen"></i> Edit
-                      </button>
-                      <button
-                        class="btn btn-sm btn-ghost"
-                        onclick="deleteAnnouncement('ann2')"
-                      >
-                        <i class="fa-solid fa-trash"></i> Delete
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="announcement-card" data-ann-id="ann3">
-                  <div class="announcement-card-header">
-                    <h4 class="announcement-card-title">
-                      Keynote Speaker Lineup Announced
-                    </h4>
-                    <span class="announcement-card-date"
-                      ><i class="fa-regular fa-calendar"></i> Apr 10, 2025</span
-                    >
-                  </div>
-                  <p class="announcement-card-msg">
-                    We are excited to unveil our distinguished keynote speakers
-                    for ICAT 2025! The lineup includes world-renowned experts
-                    from IIT, IISC, Google DeepMind, and AIIMS. Visit the
-                    Speakers page for full bios.
-                  </p>
-                  <div class="announcement-card-footer">
-                    <span class="badge badge-success">Normal</span>
-                    <div style="display: flex; gap: var(--space-sm)">
-                      <button
-                        class="btn btn-sm btn-ghost"
-                        onclick="openModal('editAnnModal')"
-                      >
-                        <i class="fa-solid fa-pen"></i> Edit
-                      </button>
-                      <button
-                        class="btn btn-sm btn-ghost"
-                        onclick="deleteAnnouncement('ann3')"
-                      >
-                        <i class="fa-solid fa-trash"></i> Delete
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <div id="announcementList"></div>
             </div>
           </div>
         </section>
 
         <footer class="admin-footer">
-          <p>&copy; 2025 AdminPanel. All rights reserved.</p>
+          <p>&copy; 2026 <a href="dashboard.html">ConferenceAdmin</a>. All rights reserved.</p>
           <p>Conference Management System</p>
         </footer>
       </div>
@@ -321,16 +223,17 @@
         </div>
         <div class="modal-body">
           <div class="form-group">
-            <label class="form-label">Title</label>
+            <label class="form-label" for="editAnnTitle">Title</label>
             <input
               class="form-control"
+              id="editAnnTitle"
               type="text"
               value="Registration Deadline Extended"
             />
           </div>
           <div class="form-group">
-            <label class="form-label">Message</label>
-            <textarea class="form-control" rows="4">
+            <label class="form-label" for="editAnnMsg">Message</label>
+            <textarea class="form-control" id="editAnnMsg" rows="4">
 We are pleased to announce that the registration deadline...</textarea
             >
           </div>
@@ -341,10 +244,7 @@ We are pleased to announce that the registration deadline...</textarea
           </button>
           <button
             class="btn btn-primary"
-            onclick="
-              closeModal('editAnnModal');
-              showToast('Announcement updated!', 'success');
-            "
+            onclick="saveAnnouncementEdit()"
           >
             <i class="fa-solid fa-save"></i> Update
           </button>
@@ -353,25 +253,7 @@ We are pleased to announce that the registration deadline...</textarea
     </div>
 
     <div class="toast-container"></div>
-    <script>
-      function showToast(msg, type) {
-        const icons = {
-          success: "fa-check-circle",
-          error: "fa-circle-xmark",
-          warning: "fa-triangle-exclamation",
-        };
-        const c = document.querySelector(".toast-container");
-        const t = document.createElement("div");
-        t.className = "toast " + (type || "info");
-        t.innerHTML = `<i class="fa-solid ${icons[type] || "fa-circle-info"}"></i><span>${msg}</span>`;
-        c.appendChild(t);
-        setTimeout(() => {
-          t.style.opacity = "0";
-          setTimeout(() => t.remove(), 400);
-        }, 3000);
-      }
-      window.showToast = showToast;
-    </script>
+    <script src="assets/js/utils.js"></script>
     <script src="assets/js/sidebar.js"></script>
     <script src="assets/js/announcements.js"></script>
   </body>
